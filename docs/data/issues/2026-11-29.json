@@ -1,0 +1,128 @@
+{
+ "date": "2026-11-29",
+ "weekday": "日",
+ "headline": "報告する新着はありませんでした",
+ "generatedAt": "06:55",
+ "keyPoints": [],
+ "news": [],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "Claude Code の /btw・/branch・/fork・/rewind の使い分け",
+   "where": "Zenn",
+   "date": "11/26",
+   "heat": "♡ 45",
+   "summary": "作業を止めずに横から質問する /btw、会話を複製する /branch と /fork（worktree 別作業）、会話やコードを戻す /rewind の違いを表で整理したという報告。",
+   "code": "claude --continue --fork-session\nclaude --resume <セッションID> --fork-session",
+   "url": "https://zenn.dev/nextbeat/articles/b0ccca979da06b"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Claude Code のタスクの言い方で挙動が変わるとする予備調査",
+   "origin": "Hacker News（853 pt）で共有されたブログ記事（11/28 投稿）",
+   "note": "HN 投稿の存在は確認。記事本体は取得できず、調査の内容や Anthropic の見解は確認できていない。コメント欄には、モデルが特定の作業で手を抜くのではという疑いの声が多い。",
+   "url": "https://news.ycombinator.com/item?id=50676390"
+  },
+  {
+   "title": "モデルの性能を黙って落とすのは妨害だとする Tim Sweeney 氏の投稿",
+   "origin": "Hacker News（439 pt）で共有された X の投稿（11/28 投稿）",
+   "note": "HN 投稿の存在は確認。X は情報源にしないため投稿本文は読んでおらず、対象のサービスや事実関係は確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=50678901"
+  },
+  {
+   "title": "Hugging Face 上のマルウェア入り GGUF モデルが 2400 人に拡散したとする報告",
+   "origin": "Hacker News（234 pt）で共有されたセキュリティ企業のブログ記事（11/28 投稿）",
+   "note": "HN 投稿の存在は確認。記事本体は取得できず、数字や Hugging Face 側の対応は確認できていない。コメントには、ダウンロード数は被害者数と一致しないとの指摘がある。",
+   "url": "https://news.ycombinator.com/item?id=50676752"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "SIGINT で止めた claude -p が「成功」を返していた：終了コード 0 の落とし穴",
+   "where": "Zenn",
+   "date": "11/28",
+   "desc": "Claude Code 2.1.319 の claude -p は SIGINT で止めると終了コード 0、SIGTERM なら 143 になる、と実測した記事。終了コードでなく result イベントで完走を判定する方法を紹介。",
+   "url": "https://zenn.dev/usagit/articles/40e16633e9f62f",
+   "image": ""
+  },
+  {
+   "title": "AIコーディングにコード解析ツールは本当に必要か？ Graphify・Serena を約20万行の OSS で検証",
+   "where": "Zenn",
+   "date": "11/28",
+   "desc": "Laravel 製 OSS で呼び出し元検索を比較（11 ファイル中 grep 11、Graphify 8、Serena 5）。実タスクでは追加ツールはほぼ呼ばれず、標準ツールから始める結論。",
+   "url": "https://zenn.dev/techu_jp/articles/2bb2c62077eac7",
+   "image": ""
+  },
+  {
+   "title": "Windows で Claude Code・Codex CLI が黙って壊れる40か所の地図",
+   "where": "Zenn",
+   "date": "11/28",
+   "desc": "PowerShell の終了コードの変化、日本語の文字化け、フックが書き込みを素通りさせる例など、Windows 特有の症状を40件まとめた記事。症状ごとの確認手順つき。",
+   "url": "https://zenn.dev/kamijo_aoto/articles/windows-claude-code-silent-map",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
