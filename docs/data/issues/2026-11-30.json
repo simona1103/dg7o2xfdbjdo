@@ -1,0 +1,157 @@
+{
+ "date": "2026-11-30",
+ "weekday": "月",
+ "headline": "Claude Sonnet 4.5 が本日 API 退役、Opus 4.8 の fast mode も削除",
+ "generatedAt": "06:52",
+ "keyPoints": [
+  [
+   "Claude API の Sonnet 4.5 退役と Opus 4.8 fast mode の削除が本日 11/30 に実施される。",
+   "claude-sonnet-45-retirement-1130"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-sonnet-45-retirement-1130",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-model-deprecations",
+   "storyTitle": "Claude モデルの提供終了スケジュール",
+   "title": "Sonnet 4.5 退役・Opus 4.8 fast mode 削除が本日",
+   "source": "Claude Platform",
+   "date": "11/30",
+   "points": [
+    "claude-sonnet-4-5-20250929（と日付なしの claude-sonnet-4-5）は 11/30 に Claude API で退役。推奨の移行先は claude-sonnet-5-5。",
+    "claude-opus-4-8 への speed: \"fast\" 指定は 11/30 以降エラーになる。fast mode を使うには Claude Opus 5.5 へ移行する。"
+   ],
+   "impact": "社内ツールや設定でモデル ID を固定している場合は、claude-sonnet-5-5 または Opus 5.5 に書き換える。",
+   "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/about-claude/model-deprecations?design-rev=5",
+   "deadline": {
+    "from": "2026-09-30",
+    "date": "2026-11-30",
+    "label": "Claude Sonnet 4.5 の API 退役／Opus 4.8 fast mode 削除"
+   },
+   "figure": {
+    "type": "compare",
+    "title": "11/30 に切り替わるもの",
+    "cols": [
+     "旧",
+     "移行先"
+    ],
+    "rows": [
+     [
+      "Sonnet 4.5（API）",
+      "no claude-sonnet-4-5-20250929（退役）",
+      "ok claude-sonnet-5-5"
+     ],
+     [
+      "Opus 4.8 の fast mode",
+      "no speed: \"fast\"（エラー）",
+      "ok Claude Opus 5.5"
+     ]
+    ]
+   }
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "ルールを増やすな、検証を自動化しろ",
+   "where": "Zenn",
+   "date": "11/28",
+   "heat": "♡ 87",
+   "summary": "CLAUDE.md の禁止事項は守られないことがあるため、同じミスが続くなら注意書きを足さず、Hook・lint・テストなど機械的に止める仕組みに置き換えるという投稿者の報告。",
+   "code": "",
+   "url": "https://zenn.dev/karamage/articles/506ee10c5fdc59"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Google Antigravity の ACP「custom-agent」が 1 トークンあたり 4 倍のクォータを消費",
+   "origin": "Hacker News（549 pt）で共有された antigravity-cli の GitHub issue",
+   "note": "HN のコメントには「Google 側が意図的と説明している」という書き込みがあるが、issue 本体は開けず、Google の公式見解や数値は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50686688"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "SaaS終焉論についに結論？ ITRアナリストが指摘する「SaaSとAIの関係」",
+   "where": "ITmedia エンタープライズ",
+   "date": "11/29",
+   "desc": "ITR の国内ソフトウェア／クラウド市場予測（2029年度 6兆4170億円）をもとに、AI がSaaSを置き換えるのではなく価値を再定義するという見方を紹介。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2611/29/news005.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2611/29/cover_news005.jpg"
+  },
+  {
+   "title": "「Excel依存」から抜け出せない企業、抜け出した企業",
+   "where": "＠IT",
+   "date": "11/29",
+   "desc": "情報システム部門の約9割が経理部門との連携に難しさを感じるという調査と、Excel依存を脱した企業の事例から、AI活用の前提となるデータ整備の課題を探る。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2611/29/news002.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2611/29/cover_news002.jpg"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
