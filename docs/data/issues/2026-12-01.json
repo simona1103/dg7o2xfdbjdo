@@ -1,0 +1,236 @@
+{
+ "date": "2026-12-01",
+ "weekday": "火",
+ "headline": "Anthropic、18年前のサーバーファームウェア脆弱性をClaudeで発見・修正",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Anthropic が未公開モデルで EDK II の 18 年前の RCE 脆弱性 CVE-2026-97631 を発見し、修正は 10/15 に反映済み。",
+   "anthropic-edk2-firmware-vuln"
+  ],
+  [
+   "Claude Enterprise の新プロジェクト機能が Analytics API と Compliance API の対象になった。",
+   "claude-enterprise-projects-api"
+  ],
+  [
+   "Copilot for JetBrains に定期実行の自動化（プレビュー）と Foundry / Azure OpenAI モデル設定が加わった。",
+   "copilot-jetbrains-automation-1130"
+  ]
+ ],
+ "news": [
+  {
+   "id": "anthropic-edk2-firmware-vuln",
+   "lead": true,
+   "topic": "sec",
+   "story": "anthropic-vuln-research",
+   "storyTitle": "Anthropic の AI による脆弱性発見・開示",
+   "title": "Claudeが18年前のファームウェア脆弱性を発見",
+   "source": "Anthropic",
+   "date": "11/30",
+   "points": [
+    "未公開の社内研究モデルが EDK II の PXE ドライバで RCE の CVE-2026-97631（CVSS 4.0 で 9.5）を発見。Claude が作ったパッチを 10/15 に反映。",
+    "Google のチームも同時期に独立して発見。Akrites の枠組みで開示を調整し、各社への修正伝搬には数か月かかる見込み。"
+   ],
+   "impact": "サーバーや VM で PXE ブートを使う環境は、ベンダーの更新が出るまでプロビジョニング用ネットワークの分離や不要なネットワークブートの無効化で露出を減らす。",
+   "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+   "reactions": [],
+   "image": "https://assets.claude.com/375c71c81c81be5df3899a85f4caec562ccdfe6e.jpg",
+   "figure": {
+    "type": "flow",
+    "title": "UEFI ファームウェアの修正が届くまで",
+    "cols": [
+     [
+      {
+       "label": "TianoCore",
+       "sub": "EDK II 参照コード（10/15 修正）",
+       "emph": true
+      }
+     ],
+     [
+      {
+       "label": "シリコンベンダー",
+       "sub": "AMD / Intel など"
+      }
+     ],
+     [
+      {
+       "label": "BIOS ベンダー",
+       "sub": "AMI / Insyde など"
+      }
+     ],
+     [
+      {
+       "label": "OEM / ODM",
+       "sub": "Dell / Supermicro など"
+      }
+     ],
+     [
+      {
+       "label": "運用者",
+       "sub": "検証と再起動の計画"
+      }
+     ]
+    ],
+    "note": "各層が自社製品への取り込み・テストを行うため、Anthropic は完了まで数か月を見込む。"
+   }
+  },
+  {
+   "id": "claude-enterprise-projects-api",
+   "topic": "claude",
+   "story": "claude-enterprise-projects",
+   "storyTitle": "Claude Enterprise の新プロジェクト機能",
+   "title": "新プロジェクト機能が Analytics / Compliance API に対応",
+   "source": "Claude Platform",
+   "date": "11/30",
+   "points": [
+    "Enterprise Analytics API は新プロジェクトの日次利用を GET /v1/organizations/analytics/projects で返す（ベータ）。従来エンドポイントは従来プロジェクトのみ。",
+    "Compliance API のプロジェクト系エンドポイントが新プロジェクトを返し、リモートセッションに project_ids[] フィルターが追加された。"
+   ],
+   "impact": "Enterprise で利用状況やコンプライアンス取得を自動化している場合、新プロジェクトは新しいエンドポイントで集計する必要がある。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "",
+   "figure": null
+  },
+  {
+   "id": "copilot-jetbrains-automation-1130",
+   "topic": "dev",
+   "story": "copilot-jetbrains",
+   "storyTitle": "Copilot for JetBrains の更新",
+   "title": "Copilot for JetBrains に自動化と Foundry モデル",
+   "source": "GitHub Changelog",
+   "date": "11/30",
+   "points": [
+    "定期実行の自動化タスクを作れる（プレビュー）。Microsoft Foundry と Azure OpenAI のモデルを Copilot agent に設定し、思考の強さも選べる。",
+    "Copilot app のセッションを IntelliJ IDEA で続きから開ける。保存済みチャット履歴が消える不具合などを修正。"
+   ],
+   "impact": "JetBrains 系 IDE で Copilot を使っているチームは、Azure OpenAI を使う場合に社内モデルをそのまま agent に設定できる。",
+   "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+   "reactions": [],
+   "image": "https://github.blog/wp-content/themes/github-2021-child/dist/img/social-v3-new-releases.jpg",
+   "figure": null
+  },
+  {
+   "id": "allenai-olmicro",
+   "topic": "local",
+   "story": "allenai-olmicro",
+   "storyTitle": "Ai2 の Olmicro",
+   "title": "Ai2 が小型の完全オープンモデル Olmicro を公開",
+   "source": "Hugging Face（Ai2）",
+   "date": "11/30",
+   "points": [
+    "275M〜2.7B の 5 サイズの完全オープンなベースモデル。コンテキストは最大 64K で、ハイブリッド構成により長い入力のメモリ使用を抑える。",
+    "中間チェックポイント 1,707 個と学習レシピも公開。2.7B は OlmoBaseEval で SmolLM3 3B とほぼ同等（56.5 対 56.7）。"
+   ],
+   "impact": "研究・実験向けのベースモデルで、そのまま業務利用するものではない。小型モデルの検証用に試せる。",
+   "url": "https://huggingface.co/blog/allenai/olmicro",
+   "reactions": [],
+   "image": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png",
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "Claudeは変われる。激太りCLAUDE.md専門ダイエットプログラム「AIZAP」",
+   "where": "Qiita",
+   "date": "11/30",
+   "heat": "LGTM 26",
+   "summary": "古い・矛盾した指示で太った 259 行の CLAUDE.md を、公式機能だけで常時読み込みと必要時のみに分けた報告。起動時の指示が 4.1k から 663 トークンになったという。",
+   "code": "",
+   "url": "https://qiita.com/nuco_d/items/281e0383bf23d851890d"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Dario Amodei 氏が「We Must Pace the Frontier, Part 2」を公開",
+   "origin": "Hacker News（248 pt）で共有された個人サイトの投稿",
+   "note": "HN のスレッドで存在は確認できたが、darioamodei.com は開けず本文は確認できなかった。9/12 の Part 1 は ITmedia で報じられている。",
+   "url": "https://news.ycombinator.com/item?id=50699609"
+  },
+  {
+   "title": "Mythos 5.2 が AWS GovCloud で米公共部門向けに提供との投稿",
+   "origin": "Hacker News（120 pt）で共有された claude.com の記事",
+   "note": "HN の投稿タイトルは確認できたが、claude.com は開けず提供条件や開始日は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50701430"
+  },
+  {
+   "title": "Anthropic の暗号解析の成果として論文タイトルが流出したとの話",
+   "origin": "Hacker News（387 pt）で共有された X の投稿",
+   "note": "HN のスレッドで話題になっていることは確認できたが、論文や Anthropic の発表は見つからず、成果の内容は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50701252"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "さくらインターネット、月額固定の「シンプルAI」を発表",
+   "where": "ITmedia NEWS",
+   "date": "11/30",
+   "desc": "システム組み込み向けに長期安定でモデルを提供する月額固定料金のサービス。ISMAP への登録申請中で、提供開始は 12/10 予定。",
+   "url": "https://www.itmedia.co.jp/news/article/2611/30/2000003548/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2611/30/2000003548/10013220/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
