@@ -1,0 +1,225 @@
+{
+ "date": "2026-12-02",
+ "weekday": "水",
+ "headline": "Claude Managed Agents が Bedrock に、Amazon が Ergo を公開",
+ "generatedAt": "06:52",
+ "keyPoints": [
+  [
+   "Claude Managed Agents が Amazon Bedrock でベータ提供。AWS が運用・請求し、アクセスは IAM で制御する。",
+   "claude-managed-agents-bedrock"
+  ],
+  [
+   "Claude Code 2.1.333 で `/code-review` が `REVIEW.md` に対応。",
+   "claude-code-2-1-333"
+  ],
+  [
+   "Amazon が 1.1 兆パラメータのオープンウェイトモデル Ergo を公開。",
+   "amazon-ergo-open-weights"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-managed-agents-bedrock",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-managed-agents-bedrock",
+   "storyTitle": "Claude Managed Agents の Amazon Bedrock 提供",
+   "title": "Claude Managed Agents が Amazon Bedrock でベータ提供",
+   "source": "Anthropic（Platform リリースノート）",
+   "date": "12/01",
+   "points": [
+    "Claude Managed Agents が Amazon Bedrock でベータ提供に。AWS が運用し、利用料も AWS が請求する。",
+    "アクセス制御は AWS IAM で行う。"
+   ],
+   "impact": "AWS 契約・IAM 運用の中で Managed Agents を試せるため、社内の AWS 利用ルールに沿った検証がしやすくなる。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/release-notes/overview?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "claude-code-2-1-333",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.333：/code-review が REVIEW.md に対応",
+   "source": "Anthropic（Claude Code）",
+   "date": "12/01",
+   "points": [
+    "`/code-review` が、リポジトリの既定ブランチのルートにある `REVIEW.md` に従ってローカルレビューする。",
+    "`/plugin` に Built-in タブを追加。mod 向け API の追加と、メモリ増加・フリーズ系の修正が多数。"
+   ],
+   "impact": "レビュー方針を `REVIEW.md` に書いて既定ブランチに置けば、ローカルの `/code-review` にも反映される。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+   "reactions": [],
+   "image": "",
+   "figure": null
+  },
+  {
+   "id": "amazon-ergo-open-weights",
+   "topic": "local",
+   "story": "amazon-ergo",
+   "storyTitle": "Amazon Ergo（オープンウェイトモデル）",
+   "title": "Amazon が初のオープンウェイトモデル Ergo を公開",
+   "source": "Amazon（Hugging Face モデルカード）",
+   "date": "12/01",
+   "points": [
+    "1.1 兆パラメータの MoE（アクティブ 55B）、1M トークン文脈。コーディング・エージェント向けで、テキストのみ対応。",
+    "Bedrock では入力 $1／出力 $3（100 万トークンあたり）。重みは独自のオープンウェイトライセンスで、SGLang・vLLM が初日から対応。"
+   ],
+   "impact": "",
+   "url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Amazon-FMR/Ergo.png",
+   "figure": {
+    "type": "stats",
+    "title": "Amazon Ergo の仕様",
+    "items": [
+     {
+      "value": "1.1T",
+      "label": "総パラメータ（MoE）"
+     },
+     {
+      "value": "55B",
+      "label": "アクティブパラメータ"
+     },
+     {
+      "value": "1M",
+      "label": "コンテキスト"
+     },
+     {
+      "value": "$1 / $3",
+      "label": "Bedrock 入力／出力（100 万トークン）"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openai-aws-reinvent-2026",
+   "topic": "model",
+   "story": "openai-aws-partnership",
+   "storyTitle": "OpenAI と AWS の提携拡大",
+   "title": "OpenAI と AWS が提携拡大、Bedrock で Codex 等を提供",
+   "source": "OpenAI",
+   "date": "12/01",
+   "points": [
+    "Codex を Amazon Bedrock で利用可能に。Amazon Bedrock Managed Agents for OpenAI がパブリックプレビュー。",
+    "GPT-6 Cyber などを Bedrock で提供し、対象顧客に最大 $25M の AWS クレジット（期限 2027/03/31）。"
+   ],
+   "impact": "",
+   "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+   "reactions": [],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/3LqS85T7rW62goNRkfPevN/f46756085ee4c5f743e775af131f55de/openai-and-aws-expand-partnership-at-re-invent-social.png?w=1600&h=900&fit=fill",
+   "figure": null
+  },
+  {
+   "id": "cursor-grok-build-rename",
+   "topic": "dev",
+   "story": "cursor-grok-build",
+   "storyTitle": "Cursor の Grok Build への改称",
+   "title": "Cursor が「Grok Build」に改称、ウィンドウ部を全面書き直し",
+   "source": "ITmedia AI+（SpaceXSI 発表の報道）",
+   "date": "12/01",
+   "points": [
+    "SpaceXSI が 11/30 に Cursor を Grok Build へ改称と発表。デスクトップアプリのウィンドウ部を書き直し、起動・メモリ・応答性を改善したとする。",
+    "Projects、Apps、Agents SDK、Computer use、Agents over SSH を追加。Grok Build TUI は Anthropic・Google などのサードパーティモデルも利用可能。"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/01/2000003588/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/01/2000003588/10013342/2048",
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Anthropic にアカウントを停止されたとする開発チームのブログ（HN 400 点超）",
+   "origin": "Hacker News で共有されたブログ記事（weli.dev）。11/30 の続編",
+   "note": "HN の投稿とコメントの存在は確認できた。記事本文と停止理由、Anthropic 側の説明は確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=50716345"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "ロッテが挑む「AI駆動型変革」 現場主導の内製開発を共通基盤の改善につなぐ設計論",
+   "where": "ITmedia キーマンズネット",
+   "date": "12/01",
+   "desc": "6 つの AI エージェントを連携させる業務変革。原料規格書の約 200 項目チェックなど、全稼働時は約 50 人分の工数削減相当との暫定試算。",
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/01/2000003567/",
+   "image": "https://kn.itmedia.co.jp/kn/article/ogp/2612/01/2000003567/10013262/2048"
+  },
+  {
+   "title": "日立「HMAX」新製造ナレッジ基盤、構造化データと生成AI融合し工数約50％削減",
+   "where": "MONOist",
+   "date": "12/01",
+   "desc": "設計・不具合情報を統合オントロジーと生成 AI で一元管理。日立ハイテクの実証で検索時間が月 14 時間削減、問い合わせ・不具合対応工数が約 50％削減。",
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/01/news067.html",
+   "image": "https://image.itmedia.co.jp/mn/articles/2612/01/cover_news067.jpg"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
