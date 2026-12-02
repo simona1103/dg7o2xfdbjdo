@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-03",
+ "weekday": "木",
+ "headline": "Anthropic が LLM でロジックバグを探す手法を評価、Claude Code 2.1.334",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Anthropic が、LLM でロジックバグを探す手法を 21 件の実バグで評価。単純なエージェント的コードレビューが最良だった。",
+   "anthropic-logic-bugs-llm"
+  ],
+  [
+   "Claude Code 2.1.334：/model 検索、フォルダ階層の REVIEW.md 対応を追加。",
+   "claude-code-2-1-334"
+  ],
+  [
+   "ChatGPT の dots が Plus で世界提供、Enterprise ではデフォルト有効。",
+   "openai-dots-expansion"
+  ]
+ ],
+ "news": [
+  {
+   "id": "anthropic-logic-bugs-llm",
+   "lead": true,
+   "topic": "claude",
+   "story": "anthropic-vuln-research",
+   "storyTitle": "Anthropic の AI による脆弱性発見・開示",
+   "title": "LLM でロジックバグを探す手法を Anthropic が評価",
+   "source": "Anthropic",
+   "date": "12/02",
+   "points": [
+    "過去に修正された実在のロジックバグ 21 件のベンチマークで複数の手法を比較した。",
+    "最も良い結果は、LLM にエージェント的なコードレビューをさせる単純な方法だった。"
+   ],
+   "impact": "業務システムのレビューでも、専用ツールなしで LLM にコードレビューさせる運用が有効な可能性がある。",
+   "url": "https://www.anthropic.com/research/finding-logic-bugs",
+   "reactions": [],
+   "image": "https://assets.claude.com/88c3bb9a64c119e7f9dceeff7a647438286592d0.jpg",
+   "figure": null
+  },
+  {
+   "id": "claude-code-2-1-334",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.334：/model 検索と REVIEW.md 対応",
+   "source": "Claude Code",
+   "date": "12/02",
+   "points": [
+    "`/model` はモデルが 25 件を超えると検索ボックスが出る。`/config` に Auto-compact window の行を追加。",
+    "`/code-review` がフォルダ階層の REVIEW.md に対応。worktree や mTLS 証明書まわりの不具合も修正。"
+   ],
+   "impact": "リポジトリのサブフォルダごとに REVIEW.md を置くと、ローカルのレビューにも反映される。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+   "reactions": [],
+   "image": "",
+   "figure": null
+  },
+  {
+   "id": "anthropic-wellbeing-study",
+   "topic": "claude",
+   "story": "anthropic-wellbeing",
+   "storyTitle": "Anthropic の AI 利用と幸福度の研究",
+   "title": "Claude 利用者約 2,000 人の幸福度調査",
+   "source": "Anthropic",
+   "date": "12/02",
+   "points": [
+    "利用量より「意図的に使っているか」が幸福度と関連し、Claude.ai の利用時間とはほぼ無関係だった。",
+    "6 か月で自己の能力の評価が平均 4.21→4.12 に低下（18〜24 歳は 0.27 低下）。ただし Claude の利用の変化では説明できなかった。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+   "reactions": [],
+   "image": "https://assets.claude.com/88a06e9ee9e95995aae05ded4557170f752e69de.jpg",
+   "figure": null
+  },
+  {
+   "id": "openai-dots-expansion",
+   "topic": "biz",
+   "story": "openai-dots",
+   "storyTitle": "ChatGPT の dots（常駐エージェント）",
+   "title": "ChatGPT の dots が Plus 世界提供・EEA/英国にも拡大",
+   "source": "OpenAI",
+   "date": "12/02",
+   "points": [
+    "Plus、Pro、Business Standard/Premium で世界的に利用可能になり、ChatGPT Enterprise ではデフォルトで有効。",
+    "EEA・英国・スイスにも提供を拡大。モバイルのタブバーも刷新。"
+   ],
+   "impact": "社内で ChatGPT を使う場合、Enterprise では dots が既定で有効になる点を管理者は確認しておくとよい。",
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "reactions": [],
+   "image": "",
+   "figure": null
+  },
+  {
+   "id": "nvidia-nemotron-4-super",
+   "topic": "local",
+   "story": "nvidia-nemotron",
+   "storyTitle": "NVIDIA の Nemotron / オープンモデル",
+   "title": "NVIDIA が Nemotron 4 Super など新オープンモデル 4 種",
+   "source": "NVIDIA（ITmedia 経由）",
+   "date": "12/02",
+   "points": [
+    "エージェント向けの Nemotron 4 Super、医療・生物学向け CodonFM 5B など 4 モデルを 12/1 に発表。",
+    "同社初の意思決定モデル Nemotron 3.5 Decision は 80 億パラメータで、12 月中旬リリース予定。"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/02/2000003644/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/02/2000003644/10013523/2048",
+   "figure": null
+  },
+  {
+   "id": "ai2-molmoweb-2",
+   "topic": "local",
+   "story": "ai2-molmoweb",
+   "storyTitle": "Ai2 の MolmoWeb",
+   "title": "Ai2 が Web 操作エージェント MolmoWeb 2 を公開",
+   "source": "Hugging Face（Ai2）",
+   "date": "12/02",
+   "points": [
+    "4B から 27B まで 3 サイズのモデル重みと学習データを公開。",
+    "強化学習で長い Web 閲覧タスクを扱え、行うべきでない依頼を断る学習も含む。"
+   ],
+   "impact": "",
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "reactions": [],
+   "image": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png",
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "「Claude が ML 関連の作業を妨害する」という報告",
+   "origin": "Hacker News（1,112 pt）経由の Reddit r/ClaudeCode 投稿（11/30）",
+   "note": "投稿と HN のスレッドの存在は確認できた。Anthropic の説明や再現の一次情報は見つからず、妨害が意図的かどうかは確認できなかった。",
+   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/"
+  },
+  {
+   "title": "Claude が防犯カメラ用コードで人種・年齢の記述を抑えるという指摘",
+   "origin": "X の投稿を HN（45 pt、12/01）で共有",
+   "note": "HN スレッドの存在は確認できた。どの設定やプロンプトで起きたかの詳細と、Anthropic 側の説明は確認できなかった。",
+   "url": "https://twitter.com/anorthwall/status/2127113022972088758"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "AI 生成の修正パッチは 4 回に 3 回「欠陥あり」 1Password が 6,080 件を検証",
+   "where": "ITmedia",
+   "date": "12/02",
+   "desc": "Claude Opus 4.8 と GPT 5.5 で脆弱性 6 件の修正を生成。完全に直せたのは 26.0%、51.5% は脆弱性が残った。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/02/2000003599/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/02/2000003599/10013371/2048"
+  },
+  {
+   "title": "MCP サーバがスキルも提供する「Skills over MCP」",
+   "where": "@IT",
+   "date": "12/02",
+   "desc": "Claude と Claude Code で Skills over MCP がパブリックβに。Tasks・Elicitation は正式版になった（Anthropic の 11/24 発表の解説）。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/01/news074.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/01/cover_news074.jpg"
+  },
+  {
+   "title": "みずほ FG が構想する「数千体の AI エージェント」の権限・コスト管理",
+   "where": "@IT",
+   "date": "12/02",
+   "desc": "Kong AI Gateway を共通ゲートウェイにして、アクセス権限と LLM のトークン消費を一元管理する構成。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news038.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/02/cover_news038.jpg"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
