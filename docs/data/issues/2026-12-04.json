@@ -1,0 +1,275 @@
+{
+ "date": "2026-12-04",
+ "weekday": "金",
+ "headline": "Anthropic がハニートークン公開、Gemini 4 Argon は 12/15 終了",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Anthropic が、拒否文字列を使うハニートークンでエージェントの越権を検知・停止する手法を公開した。",
+   "anthropic-honeytokens"
+  ],
+  [
+   "Gemini 4 Argon は 12/15 以降 Carbon へ自動リダイレクトされるため、固定指定している場合は切り替える。",
+   "gemini-4-argon-sunset"
+  ],
+  [
+   "Claude Platform の Terraform プロバイダーがベータで公開された。",
+   "claude-platform-terraform-beta"
+  ]
+ ],
+ "news": [
+  {
+   "id": "anthropic-honeytokens",
+   "lead": true,
+   "topic": "claude",
+   "story": "anthropic-vuln-research",
+   "storyTitle": "Anthropic の AI による脆弱性発見・開示",
+   "title": "ハニートークンで暴走エージェントを停止",
+   "source": "Anthropic",
+   "date": "12/03",
+   "points": [
+    "拒否文字列（refusal string）を埋めたハニートークンを、エージェントが読んだ時点で応答を中断させる手法を公開",
+    "Claude Enterprise は inference hooks で自組織向けの拒否文字列を実装可能。Rust 製の参考実装をオープンソースで公開"
+   ],
+   "impact": "エージェントを動かす環境に、触れてはいけない場所を示すダミー値を置いておく運用を検討する価値がある。",
+   "url": "https://www.anthropic.com/research/honeytokens",
+   "reactions": [],
+   "image": "https://assets.claude.com/bbd42fcb9ac2bb3428c9f9a0d5c23085c81d32b5.jpg",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "claude-code-2-1-336",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.335 / 2.1.336",
+   "source": "Claude Code",
+   "date": "12/03",
+   "points": [
+    "2.1.336：Enterprise Admin Console の組織設定に hooks とステータスラインを追加、Bedrock などの base URL 対応、managed setting `allowedAdminConsoleOrgUUIDs` を追加",
+    "2.1.335：`claude mcp add --web`、`Interrupt` フックイベント、`/claude-api harness-audit` などを追加"
+   ],
+   "impact": "組織管理の hooks を使っている場合は、2.1.336 の Admin Console 側設定との関係を確認する。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "claude-platform-terraform-beta",
+   "topic": "claude",
+   "story": "claude-platform-terraform",
+   "storyTitle": "Claude Platform の Terraform プロバイダー",
+   "title": "Claude Platform の Terraform プロバイダーがベータ",
+   "source": "Platform リリースノート",
+   "date": "12/03",
+   "points": [
+    "ワークスペース、サービスアカウント、Workload Identity Federation の発行者・ルールなど組織リソースをコードで管理できる",
+    "Managed Agents のエージェント・環境・vault・skills も対象。Terraform Registry の `anthropics/anthropic` から導入"
+   ],
+   "impact": "IaC で Claude の組織設定を管理したい場合、ベータとして試せる。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [
+    "Qiita に解説記事"
+   ],
+   "image": "https://platform.claude.com/web-api/og/docs/en/release-notes/overview?design-rev=5",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "gemini-4-argon-sunset",
+   "topic": "model",
+   "story": "gemini-4-argon",
+   "storyTitle": "Google Gemini 4 Argon の提供開始",
+   "title": "Gemini 4 Argon のサポート終了、12/15 以降 Carbon へ",
+   "source": "ITmedia AI+（Google 発表）",
+   "date": "12/03",
+   "points": [
+    "12 月 15 日以降、API で Argon を指定すると Carbon に自動リダイレクトされる",
+    "Carbon の価格は Argon と同じ（入力 \\$4 / 出力 \\$20、100 万トークン）。より高速な Neon は \\$3 / \\$15"
+   ],
+   "impact": "API で Argon を固定指定している場合は、12/15 までに Carbon か Neon へ明示的に切り替える。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/03/2000003682/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/03/2000003682/10013651/2048",
+   "deadline": {
+    "from": "2026-12-03",
+    "date": "2026-12-15",
+    "label": "Gemini 4 Argon が Carbon へ自動リダイレクト"
+   },
+   "figure": {
+    "type": "timeline",
+    "title": "Argon 終了までの日程",
+    "today": "2026-12-04",
+    "points": [
+     {
+      "date": "2026-12-03",
+      "label": "終了を発表"
+     },
+     {
+      "date": "2026-12-15",
+      "label": "Carbon へ自動リダイレクト",
+      "emph": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "gemini-api-mid-conversation-instructions",
+   "topic": "model",
+   "story": "gemini-api-interactions",
+   "storyTitle": "Gemini API の Interactions API",
+   "title": "Gemini API、会話の途中で system 指示を更新可能に",
+   "source": "Google AI",
+   "date": "12/03",
+   "points": [
+    "Interactions API で `system_input` ステップを任意のターンに送り、システム指示やツールを更新できる（プレビュー）",
+    "更新してもプロンプトキャッシュは維持され、再読込のコストと遅延を避けられる"
+   ],
+   "impact": "長いセッションのエージェントで途中でルールや権限が変わる場合に、キャッシュを壊さず切り替えられる。",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "reactions": [],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.width-1300.png",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "openai-grok-build-continued",
+   "topic": "dev",
+   "story": "cursor-grok-build",
+   "storyTitle": "Cursor の Grok Build への改称",
+   "title": "OpenAI、Grok Build へのモデル提供を継続",
+   "source": "ITmedia NEWS（OpenAI 発表）",
+   "date": "12/02",
+   "points": [
+    "OpenAI は SpaceX と新契約を結び、Grok Build（旧 Cursor）でのモデル提供継続と、最上位モデル Astra の提供拡大を発表",
+    "8 月に示した提供終了方針を撤回。新契約には出力の利用に関する保護策の強化も含む"
+   ],
+   "impact": "Grok Build で OpenAI モデルを使っている場合、継続して利用できる。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/03/2000003683/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/03/2000003683/10013655/2048",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "joint-statement-pqc",
+   "topic": "sec",
+   "story": "pqc-migration",
+   "storyTitle": "耐量子暗号（PQC）への移行",
+   "title": "主要 8 社が耐量子暗号への移行を支持する共同声明",
+   "source": "Anthropic",
+   "date": "12/02",
+   "points": [
+    "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle が連名で、NIST の PQC 標準への移行を促す米政府ガイダンスを強く支持すると表明",
+    "移行をできるだけ早く進めるため、組織や政府の実装を支援するとしている"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+   "reactions": [],
+   "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "Skill",
+   "title": "深いリサーチのための Skill「grove-search」「grove-insight」",
+   "where": "Zenn",
+   "date": "12/02",
+   "heat": "♡ 74",
+   "summary": "サブエージェントを並列に動かす検索 Skill と、Claude Code 向けの探索型 Skill を自作。表面的な結果になりがちなリサーチを、一次資料まで辿る形に改善できたという投稿者の報告。",
+   "code": "",
+   "url": "https://zenn.dev/holy_fox/articles/016f9efb4eb4d6"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Prelude 9B（OpenEuroLLM の欧州オープンモデル）",
+   "origin": "Hacker News（579 pt）のリンク先 openeurollm.eu の発表",
+   "note": "HN のコメントでは Apache 2.0 のベースモデルで instruct 版は準備中とされる。発表ページは curl・web_fetch で開けず、内容は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50749376"
+  },
+  {
+   "title": "MiniMax-M4（オープンウェイトのマルチモーダル MoE）",
+   "origin": "Hacker News（346 pt）のリンク先 GitHub リポジトリ",
+   "note": "HN の投稿が存在することは確認したが、GitHub と公式ブログは開けず、仕様・ライセンスは確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50747624"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Claude Code の複数セッション開発：全体管理・進捗管理・作業者の役割分担",
+   "where": "Zenn",
+   "date": "12/03",
+   "desc": "セッションを全体管理・進捗管理・作業者・レビュワーに分け、手順書で運用した 2 週間の記録。通知が届かない、手順書が太るといった課題も書かれている。",
+   "url": "https://zenn.dev/ichikawa_y/articles/claude-code-pm-worker-roles",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
