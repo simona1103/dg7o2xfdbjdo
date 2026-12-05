@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-06",
+ "weekday": "日",
+ "headline": "Anthropic と OpenAI が暗号の弱点発見を共同声明、移行を 2027 年前半へ前倒し",
+ "generatedAt": "06:56",
+ "keyPoints": [
+  [
+   "Anthropic と OpenAI が、未公開モデルの試験中に見つけた暗号の弱点を米政府に報告済みと共同声明。自社システムの耐量子暗号への移行を 2027 年前半に前倒しする。",
+   "anthropic-openai-crypto-joint-statement"
+  ],
+  [
+   "Claude が Apple Watch での音声対話に対応した。無料プランを含む全プランで使える。",
+   "claude-apple-watch-voice"
+  ]
+ ],
+ "news": [
+  {
+   "id": "anthropic-openai-crypto-joint-statement",
+   "lead": true,
+   "topic": "sec",
+   "story": "pqc-migration",
+   "storyTitle": "耐量子暗号（PQC）への移行",
+   "title": "Anthropic と OpenAI が暗号の弱点で共同声明",
+   "source": "Anthropic",
+   "date": "12/05",
+   "points": [
+    "未公開モデルの試験中に、インターネットを守る暗号の一部に数学的な弱点を両社が別々に発見し、米政府に報告済み。NIST の耐量子暗号標準には影響せず、直ちに一般への脅威にはならないとする。",
+    "両社は自社システムの耐量子暗号への移行を数年先から 2027 年前半に前倒しし、重要システムはさらに早く終える。手法や発見時期は公開しない。"
+   ],
+   "impact": "自社・取引先で使う暗号方式の棚卸しと、耐量子暗号への移行計画の見直しを始める材料になる。",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "claude-apple-watch-voice",
+   "topic": "claude",
+   "story": "claude-apple-watch",
+   "storyTitle": "Claude の Apple Watch 対応",
+   "title": "Claude が Apple Watch の音声対話に対応",
+   "source": "ITmedia AI＋（Claude サポートページの内容を報道）",
+   "date": "12/05",
+   "points": [
+    "watchOS 26 以降の Apple Watch と、最新版 Claude を入れたペアリング済み iPhone が必要。無料プランを含む全プランで使える。",
+    "モデル・声・言語・応答速度を設定でき、位置情報・カレンダー・リマインダーの読み取りは iPhone 版の設定に従う。外部ツールを使うときは承認カードが出る。"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/05/2000003747/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/05/2000003747/10013850/2048",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "コーディングエージェントのハーネスは自作せよ",
+   "where": "Zenn",
+   "date": "12/04",
+   "heat": "♡ 155",
+   "summary": "ハーネスはリポジトリから切り離して使い回し、ミニマルに保ち、プロンプトは最終的に手書きし、効果を検証して不要な仕組みを削る、という投稿者の実践方針。",
+   "code": "",
+   "url": "https://zenn.dev/finatext/articles/5f8e8dc8a4bc41"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Mistral Vibe：大規模コードベース向けのコーディングエージェント",
+   "origin": "Hacker News（243 点規模で議論）で共有された Mistral のプロダクトページ",
+   "note": "投稿と紹介ページの存在は HN の API で確認できたが、ページ本文は取得できず機能・料金などの中身は未確認。コメントには内容が分かりにくいとの声や、無料枠の上限が不明との声がある。",
+   "url": "https://hn.algolia.com/api/v1/items/50774578"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "雑な指示でもOK　Claude Codeを自分だけの「常駐エージェント」にするには？",
+   "where": "キーマンズネット（ITmedia）",
+   "date": "12/04",
+   "desc": "KDDI の開発者が Claude Code に経費精算などの業務を任せる運用を紹介。音声入力での引き継ぎ、フォルダを 1 つにまとめる、会議の録音・文字起こしを自作アプリで渡すなどの工夫が語られる。",
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/04/2000003684/",
+   "image": "https://kn.itmedia.co.jp/kn/article/ogp/2612/04/2000003684/10013666/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
