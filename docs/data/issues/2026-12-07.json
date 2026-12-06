@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-07",
+ "weekday": "月",
+ "headline": "報告する新着はありませんでした",
+ "generatedAt": "06:55",
+ "keyPoints": [],
+ "news": [],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Microsoft が音声認識モデル MAI Transcribe 2.5 を公開（Hacker News で議論）",
+   "origin": "Hacker News（microsoft.ai の発表記事への投稿）",
+   "note": "HN の投稿とコメントで存在は確認できた。発表元の microsoft.ai は開けず、性能や提供条件は一次情報で確認できていない。",
+   "url": "https://hn.algolia.com/api/v1/items/50780836"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Claude Code「今後確認しない」の意外なワナ　公開リポジトリ1122件で認証情報の漏えいが発覚した理由",
+   "where": "@IT",
+   "date": "12/07",
+   "desc": "Claude Code の許可ルールが `.claude/settings.local.json` にコマンド全文で保存され、認証情報が残る問題を整理。同ファイルを Git にコミットしない運用などの対策を紹介している。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/07/news009.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/07/cover_news009.jpg"
+  },
+  {
+   "title": "プロンプトインジェクションを前提にした Claude Code の設定",
+   "where": "Qiita",
+   "date": "12/06",
+   "desc": "エージェントが設定やスキルを書き換えて任意コードを実行する経路を整理し、サンドボックスや許可・フックの置き場所で経路を狭める設定を紹介する（Claude Code v2.1.337 前提）。",
+   "url": "https://qiita.com/masato_makino/items/6677cea985a0eb5ab745",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
