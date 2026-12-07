@@ -1,0 +1,219 @@
+{
+ "date": "2026-12-08",
+ "weekday": "火",
+ "headline": "Claude Code 2.1.339 が Haiku 5.5 に対応、auto mode の安全確認終了に警告",
+ "generatedAt": "06:52",
+ "keyPoints": [
+  [
+   "Claude Code 2.1.339：Bedrock / Vertex / Foundry で Haiku 5.5 を選択可能に。auto mode 内蔵の安全チェック終了の警告も追加",
+   "claude-code-2-1-339"
+  ],
+  [
+   "Cohere が 2B の音声認識モデル Transcribe 2 を Apache 2.0 で公開。日本語を含む 14 言語に対応",
+   "cohere-transcribe-2"
+  ],
+  [
+   "富士通 Kozuchi PHOTON の開発者が「蒸留は一切行っていない」と説明",
+   "fujitsu-photon-no-distillation"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-code-2-1-339",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.339：Haiku 5.5 対応と auto mode の警告",
+   "source": "Claude Code（GitHub）",
+   "date": "12/07",
+   "points": [
+    "Bedrock・Vertex・Foundry の `/model` に Haiku 5.5 を追加。auto mode の内蔵安全チェック終了について、Anthropic 直接接続やゲートウェイ経由のセッションで警告を表示する。",
+    "Remote Control は端末で確認してから既定オンになる。self-hosted runner では `--trust-workspace false` と Kubernetes マウント設定の読み方が破壊的変更。"
+   ],
+   "impact": "self-hosted runner や HTTP hooks を使う場合は、更新前に `settings.json` の許可ルールや `sandbox.network.allowedDomains` の見直しが必要。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "cohere-transcribe-2",
+   "topic": "local",
+   "story": "cohere-transcribe",
+   "storyTitle": "Cohere の Transcribe 2",
+   "title": "Cohere Transcribe 2：オープンウェイトの音声認識",
+   "source": "Cohere（Hugging Face）",
+   "date": "12/07",
+   "points": [
+    "2B パラメータの音声認識モデルで、Apache 2.0。単語単位のタイムスタンプ、言語自動判定、forced alignment に対応し、日本語を含む 14 言語を扱う。",
+    "450M の Nano 版も同時に公開。Open ASR Leaderboard でオープンモデル最高精度と、モデルカードに記載。"
+   ],
+   "impact": "社内の会議録音や通話の文字起こしを、自社環境で動かす選択肢が増える。日本語の精度は自社データでの確認が必要。",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/CohereLabs/cohere-transcribe-2.0.png",
+   "deadline": null,
+   "figure": {
+    "type": "stats",
+    "title": "Cohere Transcribe 2 の概要",
+    "items": [
+     {
+      "value": "2B",
+      "label": "パラメータ（Nano は 450M）"
+     },
+     {
+      "value": "14",
+      "label": "対応言語（日本語を含む）"
+     },
+     {
+      "value": "Apache 2.0",
+      "label": "ライセンス"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fujitsu-photon-no-distillation",
+   "topic": "local",
+   "story": "fujitsu-kozuchi-photon",
+   "storyTitle": "富士通の国産 LLM Kozuchi PHOTON",
+   "title": "Kozuchi PHOTON 開発者「蒸留は行っていない」",
+   "source": "ITmedia AI+",
+   "date": "12/07",
+   "points": [
+    "12/4 発表の Kozuchi PHOTON 35B A3B について、開発した研究ディレクターが X で蒸留を否定。3B 規模のモデルでデータを徹底的に選別したと説明した。",
+    "Gemma 4 26B A4B との比較は、26 種のベンチマーク平均で 56.5%（Gemma は 37.6%）。個別スコアは非開示。"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/07/2000003769/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/07/2000003769/10013917/2048",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "hf-harness-adapters",
+   "topic": "dev",
+   "story": "harness-adapters",
+   "storyTitle": "ハーネスアダプターによるオープンモデルの適合",
+   "title": "Hugging Face：モデルをエージェント環境に合わせるアダプター",
+   "source": "Hugging Face",
+   "date": "12/07",
+   "points": [
+    "ハーネス（Pi、Codex CLI など）専用に LoRA を学習し、オープンウェイトモデルのツール利用を改善する手法と手順を公開。",
+    "Inkling 2 Mini の Pi 用アダプターは Terminal-Bench 2.1 で 56.2% から 70.8%（3 回中 1 回以上の成功率）。"
+   ],
+   "impact": "",
+   "url": "https://huggingface.co/blog/harness-adapters-for-all",
+   "reactions": [],
+   "image": "https://huggingface.co/blog/assets/harness-adapters-for-all/thumbnail.png",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "VS Code の /html-preview と /vscode-ui でエージェントの返答をグラフ・HTML で受け取る",
+   "where": "Qiita",
+   "date": "12/05",
+   "heat": "♡ 27",
+   "summary": "VS Code 1.147 の Agents ウィンドウで返答を HTML やグラフで表示できる設定を整理。1.148 以降は既定オンだと、タグのソースを確認した投稿者が報告している。",
+   "code": "chat.htmlPreview.enabled\nchat.nativeComponents.enabled\nchat.appWindowScreenshots.enabled",
+   "url": "https://qiita.com/shahin0809/items/2719c0039c4e947cf05d"
+  }
+ ],
+ "unverified": [],
+ "domestic": [
+  {
+   "title": "みんなの銀行、AI駆動開発の LLM アクセスを AI Gateway で一元管理",
+   "where": "@IT",
+   "date": "12/07",
+   "desc": "Claude Code などの利用拡大でコストと監査の課題が出たため、Kong AI Gateway でトークン上限、ログ管理、情報漏えい対策を行う事例。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/07/news018.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/07/cover_news018.jpg"
+  },
+  {
+   "title": "【期限あり】年末年始までに確認したい GitHub の変更 12 件",
+   "where": "Qiita",
+   "date": "12/06",
+   "desc": "pull_request_target の既定ブロック、12/30 の code review 課金、1/12 のモデルルール廃止など、期限付きの変更を確認手順つきで整理。",
+   "url": "https://qiita.com/shahin0809/items/5a80b542d256cc2f0bae",
+   "image": ""
+  },
+  {
+   "title": "PRレビューのダブルミートプロキシ問題",
+   "where": "Zenn",
+   "date": "12/05",
+   "desc": "作成者もレビュアーも AI の出力を転送するだけになる PR レビューの問題を整理し、対処を検討した記事。",
+   "url": "https://zenn.dev/karamage/articles/9448158b5e898f",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
