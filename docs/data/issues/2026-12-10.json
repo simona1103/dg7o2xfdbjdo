@@ -1,0 +1,235 @@
+{
+ "date": "2026-12-10",
+ "weekday": "木",
+ "headline": "NemesIIS：.NET Framework の緊急パッチ公開、Claude は暗号解読を規約で禁止",
+ "generatedAt": "06:55",
+ "keyPoints": [
+  [
+   "Microsoft が .NET Framework の緊急脆弱性（CVE-2026-142748、CVSS 9.8）の修正を公開。対象環境の洗い出しと更新適用が必要。",
+   "nemesiis-dotnet-framework-patch"
+  ],
+  [
+   "Claude Platform に Messages API の async tools、Managed Agents の custom tools 向け permission policies、IP allowlist の Admin API が追加。",
+   "claude-platform-async-tools-policies"
+  ],
+  [
+   "Anthropic が Claude での暗号解読手法の開発を利用規約で禁止。暗号関連コードのバグ探しなどは対象外。",
+   "claude-cryptanalysis-ban"
+  ]
+ ],
+ "news": [
+  {
+   "id": "nemesiis-dotnet-framework-patch",
+   "lead": true,
+   "topic": "sec",
+   "story": "nemesiis",
+   "storyTitle": "脆弱性 NemesIIS",
+   "title": ".NET Framework の緊急脆弱性に修正更新",
+   "source": "OpenAI / Microsoft",
+   "date": "12/09",
+   "points": [
+    "Microsoft が CVE-2026-142748 の修正更新を公開。OpenAI は、影響が Exchange・SharePoint にとどまらず .NET Framework に及ぶと追記した。",
+    "CVSS 基本スコアは 9.8。未認証で任意のコードを実行される恐れがある。発見から影響調査まで Codex などが使われた。"
+   ],
+   "impact": "社内の Windows 環境で .NET Framework が入っているサーバーを洗い出し、該当する更新を早めに適用する。",
+   "url": "https://openai.com/index/vulnerability-response-with-ai/",
+   "reactions": [
+    "Hacker News で NemesIIS の技術解説が議論（69 pt）"
+   ],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/3CVU88rLjMFTtBOWozIHvQ/1b46d9532542cbe2c7d68a33cef7df8c/vulnerability-response-with-ai-social.png?w=1600&h=900&fit=fill",
+   "figure": null
+  },
+  {
+   "id": "claude-platform-async-tools-policies",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Claude Platform: async tools と権限ポリシー追加",
+   "source": "Anthropic",
+   "date": "12/09",
+   "points": [
+    "Messages API に async tools。遅いツール呼び出しに status が \"running\" の tool_result で即応答し、Claude が作業を続けられる。",
+    "Managed Agents の custom tools に permission policies（auto / always_ask）。Admin API で IP allowlist の参照・置換も可能（beta）。"
+   ],
+   "impact": "Managed Agents の custom tools を使っているなら、API 応答に always_allow が出るため、次の `ant apply` の前に `ant` を更新する。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/agents-and-tools/tool-use/async-tools?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "claude-cryptanalysis-ban",
+   "topic": "sec",
+   "story": "pqc-migration",
+   "storyTitle": "耐量子暗号（PQC）への移行",
+   "title": "Claude で暗号を破る研究を利用規約で禁止",
+   "source": "Anthropic（ITmedia 経由）",
+   "date": "12/08",
+   "points": [
+    "12/08 に利用規約を改定。広く使われる暗号を破る新手法・改良手法の開発と、安全性の前提となる数学問題の解決に Claude を使うことを禁止（Claude・Platform・Claude Code が対象）。",
+    "保護措置は Cyber Verification Program 参加者を含む全顧客に適用。Opus では全セッションの 0.006% 未満に影響の見込み。"
+   ],
+   "impact": "暗号の組み込み、暗号関連コードのバグ探し、古い暗号スイートや弱い乱数シードの修正は対象外。誤検知は Claude Code の `/feedback` で報告できる。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003849/",
+   "reactions": [
+    "Hacker News で議論（226 pt）"
+   ],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/09/2000003849/10014117/2048",
+   "figure": {
+    "type": "compare",
+    "title": "暗号まわりの作業の扱い",
+    "cols": [
+     "Claude での扱い",
+     "内容"
+    ],
+    "rows": [
+     [
+      "暗号を破る新手法の開発",
+      "no 禁止",
+      "改良手法も含む"
+     ],
+     [
+      "前提となる数学問題の解決",
+      "no 禁止",
+      "暗号の安全性の根拠"
+     ],
+     [
+      "暗号化機能の組み込み",
+      "ok 対象外",
+      "アプリ開発"
+     ],
+     [
+      "暗号関連コードのバグ探し",
+      "ok 対象外",
+      "実装の欠陥"
+     ],
+     [
+      "弱い暗号スイート・乱数シードの修正",
+      "ok 対象外",
+      "古い設定の改善"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "claude-code-2-1-340-341",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.340 / 2.1.341",
+   "source": "Anthropic",
+   "date": "最新版",
+   "points": [
+    "2.1.340: managed settings に `lockedEffortLevel`（管理者が effort レベルを固定）。Vertex AI 組織向けに `/login` の Google サインインを追加。",
+    "2.1.341: 短命トークン用にモデルリクエストへ HTTP ヘッダーを足す `customHeadersHelper` を追加。auto mode の起動条件など多数の不具合を修正。"
+   ],
+   "impact": "ゲートウェイ経由で運用している場合、2.1.340 の起動時警告にある 4 設定（`chatTabEnabled` など）は 12/17 以降 Claude Desktop が受け付けない。",
+   "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+   "reactions": [],
+   "image": "",
+   "deadline": {
+    "from": "2026-12-08",
+    "date": "2026-12-17",
+    "label": "Claude Desktop が `chatTabEnabled` など 4 設定の受け付けを終了"
+   },
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "UK AISI「Kimi K3.1 Pro は Claude Mythos 5 と同等のサイバー能力」",
+   "origin": "Hacker News（185 pt、12/09）で共有された AISI のブログ記事",
+   "note": "HN の投稿とコメントの存在は確認。AISI のページはこちらから開けず、評価条件や数値は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50826435"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "生成AI・AIエージェントの社内利用ガイドライン雛形を無料公開",
+   "where": "@IT",
+   "date": "12/09",
+   "desc": "Uravation が規定・申請書テンプレートと AI エージェント接続台帳を無料公開。操作を「検索・要約」「外部送信は承認」「削除・支払いは不可」に分ける区分が中核。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news031.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/09/cover_news031.jpg"
+  },
+  {
+   "title": "トークン消費量は生産性を測らない：JetBrains 404 人の分析",
+   "where": "ITmedia",
+   "date": "12/09",
+   "desc": "消費量の差の約 8 割は個人差。普段の 2 倍使った週のコミット数は約 10% 増にとどまる。トークンを成果指標やノルマにする運用の再考材料。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/09/2000003820/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/09/2000003820/10014024/2048"
+  },
+  {
+   "title": "ハーネスエンジニアリングの定義を知っておこう",
+   "where": "Zenn",
+   "date": "12/07",
+   "desc": "Agent = Model + Harness と定義し、Guide / Sensor、Computational / Inferential の分類で hooks や linter の位置づけを整理する短い解説。",
+   "url": "https://zenn.dev/finatext/articles/a6d0bed1c06f90",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
