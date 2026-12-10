@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-11",
+ "weekday": "金",
+ "headline": "Claude Managed Agents が WAG 対応、Gemini agent は Claude も選択可",
+ "generatedAt": "06:57",
+ "keyPoints": [
+  [
+   "Claude Managed Agents がエージェント単位の認可 WAG をベータ提供し、共有 API キー不要で MCP に接続できる",
+   "claude-wag-agent-identity"
+  ],
+  [
+   "Google の Gemini agent が日本を含め展開、管理者の設定で Claude Opus 5.5 / Sonnet 5.5 も選べる",
+   "gemini-agent-minis-claude"
+  ],
+  [
+   "Claude Enterprise の project tags を Admin API で管理可能に（ベータ）",
+   "claude-platform-project-tags-1210"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-wag-agent-identity",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-wag",
+   "storyTitle": "Claude Managed Agents の WAG（エージェント単位の認可）",
+   "title": "Claude Managed Agents が WAG に対応、ベータ",
+   "source": "Claude Platform Docs",
+   "date": "12/08",
+   "points": [
+    "エージェントが OAuth 保護の MCP サーバーへ、ユーザーではなくエージェント自身の ID で接続できる。保存・更新するトークンやシークレットは不要。",
+    "Anthropic が短命の署名付き JWT（grant）を発行し、MCP 側の認可サーバーがアクセストークンに交換する。API 版は 12/8、セルフホスト版は 12/9 にベータ提供。申請制。"
+   ],
+   "impact": "共有 API キーで MCP サーバーに接続しているなら、接続先が WAG 対応かを確認し、エージェント別の権限管理へ移せるか検討する。",
+   "url": "https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants",
+   "reactions": [
+    "Qiita で解説記事（♡ 45）"
+   ],
+   "image": "https://platform.claude.com/web-api/og/docs/en/managed-agents/workload-authorization-grants?design-rev=5",
+   "figure": {
+    "type": "flow",
+    "title": "WAG で MCP サーバーに接続する流れ",
+    "cols": [
+     [
+      {
+       "label": "エージェントのセッション",
+       "sub": "MCP サーバーを呼ぶ"
+      }
+     ],
+     [
+      {
+       "label": "Anthropic が grant を署名",
+       "sub": "短命の JWT（エージェントと組織を識別）",
+       "emph": true
+      }
+     ],
+     [
+      {
+       "label": "MCP 側の認可サーバー",
+       "sub": "grant をアクセストークンに交換"
+      }
+     ],
+     [
+      {
+       "label": "MCP サーバー呼び出し",
+       "sub": "エージェントごとのトークンで接続"
+      }
+     ]
+    ],
+    "note": "vault に wag 認証情報を一度登録するだけ。トークンの保存・更新は不要（ベータ・申請制）。"
+   }
+  },
+  {
+   "id": "gemini-agent-minis-claude",
+   "topic": "biz",
+   "story": "gemini-agent-workspace",
+   "storyTitle": "Google の企業向け Gemini agent と minis",
+   "title": "Google が Gemini agent を日本含む世界で展開",
+   "source": "ITmedia（Google 発表の報道）",
+   "date": "12/09",
+   "points": [
+    "業務向けエージェント「Gemini agent」を企業規模を問わず世界へ拡大。Workspace の各アプリに統合し、継続業務を担う「minis」はプレビュー開始。",
+    "管理者が有効にすれば Google 製に加え Claude Opus 5.5 / Sonnet 5.5 も選べる。OpenAI のモデルも近く追加予定。"
+   ],
+   "impact": "Workspace を使う部門が Claude を選べるようになるため、管理コンソールでの有効化方針とコスト管理（基本枠超過は従量課金）を決めておく。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/10/2000003888/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/10/2000003888/10014218/2048",
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "google-ai-ultra-third-party-agents",
+   "topic": "dev",
+   "story": "antigravity-terms",
+   "storyTitle": "Google Antigravity のサードパーティ利用規約",
+   "title": "Google AI Ultra を外部コーディングエージェントで利用可",
+   "source": "Google",
+   "date": "12/09",
+   "points": [
+    "Ultra 個人契約者が Amp、OpenCode、Pi、OpenClaw、Hermes Agent などで Gemini 4 を使える。別枠の月間利用枠があり Antigravity の上限には影響しない。",
+    "2027/1/9 までの 30 日パイロット。個人の Google アカウントのみ対象で、Pro・Workspace 契約は対象外。"
+   ],
+   "impact": "仕事や商用のコードには使えず、Gemini API キーを使う。",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+   "reactions": [],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png",
+   "deadline": {
+    "from": "2026-12-09",
+    "date": "2027-01-09",
+    "label": "Google AI Ultra の外部エージェント利用パイロット終了"
+   },
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "claude-platform-project-tags-1210",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Claude Enterprise の project tags を Admin API で管理",
+   "source": "Claude Platform リリースノート",
+   "date": "12/10",
+   "points": [
+    "claude.ai プロジェクトのタグ（例 cost_code）を Admin API で一覧・値追加・設定でき、Enterprise の利用量とコストをタグ別に集計できる。ベータ。",
+    "Message Batch 処理時に anthropic.messages.create の span が出る。大きなバッチは多数になり、Full content では prompt と応答を含む。"
+   ],
+   "impact": "span を送りたくないバッチは、作成リクエストに sampled フラグ off の traceparent ヘッダーを付ける。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/manage-claude/project-tags?design-rev=5",
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "gemini-transcribe-1",
+   "topic": "model",
+   "story": "gemini-transcribe",
+   "storyTitle": "Google の音声認識 Gemini Transcribe",
+   "title": "Gemini Transcribe 1 / Transcribe Live 1 を発表",
+   "source": "Google",
+   "date": "12/10",
+   "points": [
+    "ストリーミング用 Live 1（88 言語）とバッチ用 1（93 言語）。最大 1,000 語のカスタム用語を指定でき、1 は最長 8 時間の録音に対応。",
+    "Google AI Studio と Gemini API で提供中。Artificial Analysis の非ストリーミング WER は 2.6% から 2.2% に改善と Google が公表。"
+   ],
+   "impact": "",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
+   "figure": null,
+   "lead": false
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Anthropic が Claude artifacts の「Explore」を発表したとの投稿",
+   "origin": "Hacker News（157 点）で claude.com の記事として共有",
+   "note": "HN の投稿の存在は確認。claude.com は開けず本文は未確認。anthropic.com の記事一覧の断片に 12/9 付で Explore ページの案内があるが、提供範囲や条件は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50829443"
+  },
+  {
+   "title": "GitLab が全インスタンスにプロンプトインジェクションを配信したとの指摘",
+   "origin": "Hacker News（195 点）でブログ記事として共有",
+   "note": "HN の投稿とコメントの存在は確認。ブログ本文と GitLab 側の公式説明は開けず、内容は未確認。",
+   "url": "https://news.ycombinator.com/item?id=50843712"
+  },
+  {
+   "title": "米下院に open-weight AI を対象とする 2 法案との投稿",
+   "origin": "Hacker News（149 点）で X の投稿として共有",
+   "note": "HN の投稿の存在は確認。法案本文や議会の一次情報は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50842509"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Anthropic が発表した認可仕様「WAG」とは？ Workload Identity との違い",
+   "where": "Qiita",
+   "date": "12/09",
+   "desc": "API キー・OAuth 2LO・Workload Identity 連携と比べて、WAG がエージェントごとの ID で認可する仕組みを図解。",
+   "url": "https://qiita.com/minorun365/items/72cfc1c3c877ecf8c911",
+   "image": ""
+  },
+  {
+   "title": "レビュー AI が架空の脆弱性を捏造、危険な対処策まで推奨",
+   "where": "@IT",
+   "date": "12/10",
+   "desc": "読み取り専用のレビュー bot が存在しない CVE で PostgreSQL 更新を却下した事例と、Docker が示す 6 つの防止策。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/10/news043.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/10/cover_news043.jpg"
+  },
+  {
+   "title": "API キーの値を AI エージェントに見せずに使わせる「キー保管庫」の設計",
+   "where": "Zenn",
+   "date": "12/10",
+   "desc": "エージェントにはキー名だけ渡し、値は送り先を固定した保管庫から付与する設計と、捨てた案の記録。",
+   "url": "https://zenn.dev/iddaoffice/articles/d57421c5a7aaac",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
