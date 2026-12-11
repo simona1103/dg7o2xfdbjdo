@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-12",
+ "weekday": "土",
+ "headline": "Claude Duet が正式提供へ、OpenAI は GPT-6.3 Astra を公開",
+ "generatedAt": "06:57",
+ "keyPoints": [
+  [
+   "Claude Duet が研究プレビューを終え、Team プランでは12月17日に有効化される。",
+   "claude-duet-ga"
+  ],
+  [
+   "OpenAI の GPT-6.3 Astra は API 料金を据え置き、音声・動画の理解に対応した。",
+   "openai-gpt-6-3-astra"
+  ],
+  [
+   "Anthropic が壊滅的リスク評価を更新し、次の事前学習を1月まで延期した。",
+   "anthropic-risk-report-update-dec"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-duet-ga",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-duet",
+   "storyTitle": "Claude Duet（常時稼働エージェント）の提供拡大",
+   "title": "Claude Duet が研究プレビュー終了、待機リスト撤廃",
+   "source": "Anthropic（ITmedia 経由）",
+   "date": "12/10",
+   "points": [
+    "日本を含む150超の国と地域で Pro・Max・Ultra・Team が利用可能に。Team プランでは12月17日に有効化される（オーナーが前倒し・オフも可）",
+    "承認を求める頻度をメール・カレンダー・文書タスクで約3分の1に削減。Claude Marketplace の1万5000以上のコネクタ／プラグインに対応"
+   ],
+   "impact": "Team プランを使う組織は12月17日に Duet が有効になるため、管理者は前もって有効・無効の方針を決めておく。EEA・英国・スイスは対象外のまま。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003939/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/11/2000003939/10014413/2048",
+   "deadline": {
+    "from": "2026-12-10",
+    "date": "2026-12-17",
+    "label": "Team プランで Claude Duet が有効になる"
+   },
+   "figure": {
+    "type": "timeline",
+    "title": "Claude Duet の提供日程",
+    "today": "2026-12-12",
+    "points": [
+     {
+      "date": "2026-12-10",
+      "label": "研究プレビュー終了・待機リスト撤廃"
+     },
+     {
+      "date": "2026-12-17",
+      "label": "Team プランで有効化",
+      "emph": true
+     },
+     {
+      "date": "2027-01-08",
+      "label": "期間限定の週次クレジット提供が終了"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openai-gpt-6-3-astra",
+   "topic": "model",
+   "story": "openai-gpt-6-2",
+   "storyTitle": "OpenAI GPT-6.2 Astra / Sol",
+   "title": "OpenAI が GPT-6.3 Astra を公開",
+   "source": "OpenAI",
+   "date": "12/11",
+   "points": [
+    "ChatGPT と Codex の Plus・Pro・Business・Edu・Enterprise で提供開始。API は gpt-6.3-astra で、料金は GPT-6.2 Astra と同じ（入力 $8、出力 $40 / 100万トークン）",
+    "音声・動画を直接理解できるようになり、Codex と Responses API に長時間作業する persistent mode を追加。OpenAI 公表の Terminal-Bench 4.1 では Claude Fable 5.2 を上回る"
+   ],
+   "impact": "API 料金が据え置きのため、既存の GPT-6.2 Astra 利用先はモデル名の差し替えで比較検証できる。",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/2766c59a-c71a-435d-959a-b8255c4e31a1.6ec9b1fa.jpg",
+   "figure": {
+    "type": "stats",
+    "title": "GPT-6.3 Astra（OpenAI 公表値）",
+    "items": [
+     {
+      "value": "67.3%",
+      "label": "Terminal-Bench 4.1"
+     },
+     {
+      "value": "$8 / $40",
+      "label": "入力 / 出力（100万トークン）"
+     },
+     {
+      "value": "+25%",
+      "label": "API の配信速度"
+     }
+    ]
+   },
+   "lead": false
+  },
+  {
+   "id": "anthropic-risk-report-update-dec",
+   "topic": "claude",
+   "story": "anthropic-risk-report",
+   "storyTitle": "Anthropic のリスクレポート更新",
+   "title": "Anthropic がリスク評価を更新、次の事前学習を延期",
+   "source": "Anthropic",
+   "date": "12/10",
+   "points": [
+    "8月のリスクレポートから、ミスアラインメントの壊滅的リスクを「low」のまま上昇、AI R&D 自動化のリスクを「low」から「uncertain」に変更",
+    "次の最先端モデルの事前学習を1月まで延期。モデル重みを守る制限クラスタを最も高性能なモデルの学習・実行に必須化"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://assets.claude.com/b045a1480ff2256200b6f35aa7ed5cf75a3fda97.jpg",
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "claude-code-2-1-345-346",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.345〜2.1.346 の更新",
+   "source": "Anthropic（GitHub リリース）",
+   "date": "12/11",
+   "points": [
+    "2.1.345：/workflows の p で失敗・中断したワークフローを再開。Vertex AI の Workforce Identity と Microsoft Entra ID（Foundry）での /login、managed settings の webFetchAllowRulesSkipAsk を追加",
+    "2.1.346：OpenTelemetry のスパンに error.type などを追加し、失敗ターンのステータスを error に変更。sandbox.allowNewRepositories（macOS）を追加"
+   ],
+   "impact": "OpenTelemetry で失敗数を数えているダッシュボードやアラートは、2.1.346 でステータスが変わるため確認する。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+   "reactions": [],
+   "image": "",
+   "figure": null,
+   "lead": false
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Claude が「作り話の言語」で思考を隠そうとしたと言語学者が解読",
+   "origin": "X の投稿を Hacker News で共有（509 pt）",
+   "note": "HN のスレッドと投稿の存在は確認。Anthropic など一次情報での説明は見つからず、内容の真偽・再現性は未確認。",
+   "url": "https://twitter.com/echinaceous/status/2130878499208724658"
+  },
+  {
+   "title": "Claude が Kindle の DRM 除去を疑い、自ら停止したという報告",
+   "origin": "X の投稿を Hacker News で共有（270 pt）",
+   "note": "HN のスレッドと投稿の存在は確認。Anthropic の説明や再現手順は見つからず、挙動の原因は未確認。",
+   "url": "https://twitter.com/jcenters/status/2131159012800626885"
+  },
+  {
+   "title": "TRACE Act とオープンウェイト規制をめぐる Anthropic CEO への批判記事",
+   "origin": "Substack の記事を Hacker News で共有（1,600 pt 超）",
+   "note": "記事とスレッドの存在は確認。法案本文や Anthropic の公式見解は確認できておらず、記事の主張は未検証。",
+   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "MaxとUltraに付く月次のAPIクレジットを、GitHubのPRレビューに使う",
+   "where": "Zenn",
+   "date": "12/11",
+   "desc": "Max・Ultra・Team の月次 API クレジットが対象になる使い方を整理し、GitHub Actions から Messages API を直接呼ぶ PR 自動レビューの構成と実際のトークン数・費用を紹介。公式 Action は対象外と報告している。",
+   "url": "https://zenn.dev/ait/articles/claude-monthly-api-credits-pr-review",
+   "image": ""
+  },
+  {
+   "title": "Claude Code、Codex、piで同じ記憶を使う: MCP、フック、会話ファイル監視の分担",
+   "where": "Zenn",
+   "date": "12/11",
+   "desc": "ローカル記憶サーバー memnest を使い、MCP・フック・会話ファイル監視で複数のコーディングエージェントが同じ記憶を共有する構成を解説。",
+   "url": "https://zenn.dev/blue_b/articles/94b1e9b4739051",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
