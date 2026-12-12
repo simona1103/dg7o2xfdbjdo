@@ -1,0 +1,217 @@
+{
+ "date": "2026-12-13",
+ "weekday": "日",
+ "headline": "Mozilla が GPT-6 Cyber で Firefox の脆弱性 146 件を発見",
+ "keyPoints": [
+  [
+   "Mozilla が GPT-6 Cyber と Codex SDK で Firefox のバグを約 3 週間で 146 件（高深刻度 17 件）発見",
+   "mozilla-gpt6-cyber-firefox"
+  ],
+  [
+   "Anthropic が、AI が Anthropic 自身の能力向上の速度を約 2 倍にしている可能性を示す経済モデルの論文を公開",
+   "anthropic-ai-acceleration-paper"
+  ],
+  [
+   "Compliance API で新しいプロジェクト機能のプロジェクト・ファイルを削除可能に（リモートセッションも消える）",
+   "claude-compliance-api-project-delete"
+  ]
+ ],
+ "news": [
+  {
+   "id": "mozilla-gpt6-cyber-firefox",
+   "lead": true,
+   "topic": "sec",
+   "story": "openai-gpt-6-cyber",
+   "storyTitle": "OpenAI GPT-6 Cyber の活用事例",
+   "title": "Mozilla が GPT-6 Cyber で Firefox のバグ 146 件",
+   "source": "OpenAI",
+   "date": "12/11",
+   "points": [
+    "約 3 週間のテストで 146 件のバグを発見し、うち 17 件が高深刻度。Codex SDK を薄い Python ラッパーで包んだ構成。",
+    "各対象を別 VM のエージェントが検証し、クラッシュ再現などの決定的な確認と第二のエージェントの検証を通った結果だけがエンジニアのレビューに進む。"
+   ],
+   "impact": "脆弱性探索を「発見→決定的な再現→別エージェントの検証→人のレビュー」の段階に分ける設計は、自社コードのレビュー自動化にも参考になる。",
+   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security/",
+   "reactions": [],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/5OH75rfTFeORS6gHNTNelA/4082d4baf7c39f79525de0e9857f0970/Mozilla_SEO.png?w=1600&h=900&fit=fill",
+   "deadline": null,
+   "figure": {
+    "type": "flow",
+    "title": "Mozilla の脆弱性発見パイプライン",
+    "cols": [
+     [
+      {
+       "label": "対象選定",
+       "sub": "脅威モデルとリスク要因"
+      }
+     ],
+     [
+      {
+       "label": "エージェントが仮説・検証",
+       "sub": "別 VM でソースと fuzzing ツールを使用"
+      }
+     ],
+     [
+      {
+       "label": "決定的な確認",
+       "sub": "クラッシュするテストケース等"
+      }
+     ],
+     [
+      {
+       "label": "第二のエージェント",
+       "sub": "コード改変の有無なども確認"
+      }
+     ],
+     [
+      {
+       "label": "エンジニアのレビュー",
+       "sub": "パッチ作成・別の人が確認",
+       "emph": true
+      }
+     ]
+    ],
+    "note": "OpenAI の事例ページの記述にもとづく"
+   }
+  },
+  {
+   "id": "anthropic-ai-acceleration-paper",
+   "topic": "claude",
+   "story": "anthropic-ai-acceleration",
+   "storyTitle": "AI 能力向上の加速に関する Anthropic の論文",
+   "title": "AI 能力向上の加速を分析した論文を公開",
+   "source": "Anthropic",
+   "date": "12/10",
+   "points": [
+    "研究者数・計算資源・自動化・ボトルネックの 4 要因のモデルで、Anthropic 版 Epoch Capabilities Index を使い複数シナリオを試算した。",
+    "最新の推定では、AI が Anthropic 全体の能力向上の速度を約 2 倍にしている可能性があるとし、数値は不確実だと明記している。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+   "reactions": [],
+   "image": "https://assets.claude.com/568189c995715d838ab164bfcff3a5210087db2c.jpg",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "claude-compliance-api-project-delete",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Compliance API で新プロジェクトの削除が可能に",
+   "source": "Claude Platform リリースノート",
+   "date": "12/11",
+   "points": [
+    "Compliance API で、新しいプロジェクト機能のプロジェクトとそのファイルを削除できる。",
+    "削除するとリモートセッションも消え、そこで続けているチャットに影響しうる。"
+   ],
+   "impact": "監査・保持ポリシー対応で削除を運用する場合は、先に必要なデータをエクスポートする手順を入れる。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "generatedAt": "06:55",
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "社内 wiki の仕様書を Markdown に取り込み A06:55TS.md で探索の起点を示す",
+   "where": "Zenn",
+   "date": "12/06",
+   "heat": "♡ 33",
+   "summary": "wiki の仕様書をローカルの Markdown に取得・整形し、A06:55TS.md に優先する情報源を書いて Claude Code に探索させる設計。記載のない部分を推測で補う回答を減らす狙いで、効果は所感と筆者は書いている。",
+   "code": "",
+   "url": "https://zenn.dev/mediba/articles/8ac621d40b67da"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "OpenAI が abc 予想の論文（プレプリント）を公開したとされる",
+   "origin": "Hacker News（376 点）",
+   "note": "HN のスレッドと、GitHub openai/math 配下の PDF へのリンクは確認できた。PDF と OpenAI 公式発表は開けず、内容は確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=50867875"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "仕様書のいらない、AI時代の新開発フロー作ってみた",
+   "where": "Qiita",
+   "date": "12/09",
+   "desc": "既存画面の React 移行で、仕様書をやめて受け入れ条件を唯一の真実源にしたチーム開発フローの事例。",
+   "url": "https://qiita.com/shouheitakai/items/2fa8fadb7ec7758c1890",
+   "image": ""
+  },
+  {
+   "title": "日立と Sakana AI が「国産 AI」の産業適用で協業",
+   "where": "ITmedia AI+",
+   "date": "12/11",
+   "desc": "セキュリティとソブリン AI で提携。Sakana Fugu Cyber で脆弱性の探索と修復コード検証、オンプレ提供も検討。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003959/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/11/2000003959/10014481/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   0
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
