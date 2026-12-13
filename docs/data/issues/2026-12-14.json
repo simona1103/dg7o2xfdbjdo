@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-14",
+ "weekday": "月",
+ "headline": "Microsoft の MAI Code 2.1、コーディング性能が GPT-6.2 Astra 並みと評価",
+ "generatedAt": "06:57",
+ "keyPoints": [
+  [
+   "Artificial Analysis が MAI Code 2.1 を GPT-6.2 Astra と同点と評価。タスク当たりコストは約 10 分の 1。",
+   "mai-code-2-1-benchmark"
+  ]
+ ],
+ "news": [
+  {
+   "id": "mai-code-2-1-benchmark",
+   "lead": true,
+   "topic": "dev",
+   "story": "mai-code-2",
+   "storyTitle": "Microsoft MAI Code 2",
+   "title": "MAI Code 2.1 が GPT-6.2 Astra 並みの評価",
+   "source": "Artificial Analysis / Microsoft（ITmedia 経由）",
+   "date": "12/10",
+   "points": [
+    "Artificial Analysis の Coding Agent Index で、MAI Code 2.1 と GitHub Copilot の組み合わせが 53 ポイントを獲得し、GPT-6.2 Astra と Codex の組み合わせと同点だった。",
+    "価格は 100 万トークン当たり入力 0.5 ドル・出力 2.5 ドル（プロモーション価格で、終了後の価格は未発表）。タスク当たりコストは 6.2 Astra の約 10 分の 1。Microsoft は GitHub Copilot と Microsoft Foundry で「まもなく提供する」としている。"
+   ],
+   "impact": "Copilot を使う開発チームは、提供開始後に低コストのモデル選択肢として試せる。プロモーション終了後の価格は不明。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/11/2000003940/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/11/2000003940/10014421/2048",
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [],
+ "domestic": [
+  {
+   "title": "Issue artifacts が GA：Issue に調査メモとモックを残す",
+   "where": "Qiita",
+   "date": "12/11",
+   "desc": "GitHub の Issue artifacts（12/10 GA）を GitHub.com・Copilot app・gh CLI で試した検証記事。Plan や HTML を Issue に添付し、別セッションから読ませる流れを紹介。docs には 12/11 時点で preview 表記が残るとの注意もある。",
+   "url": "https://qiita.com/shahin0809/items/781347b543fa2fb70952",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   0
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
