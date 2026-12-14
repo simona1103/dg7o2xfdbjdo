@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-15",
+ "weekday": "火",
+ "headline": "Claude Code 2.1.347 で破壊的変更、OpenAI は Mac 操作の Skydive",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Claude Code 2.1.347 は xargs 経由の Bash allow ルールや CLAUDE_CONFIG_DIR の挙動が変わる破壊的変更を含む。",
+   "claude-code-2-1-347"
+  ],
+  [
+   "Claude の Plugins API がベータを終え、ベータヘッダー不要になった。",
+   "claude-plugins-api-ga"
+  ],
+  [
+   "OpenAI が ChatGPT の macOS アプリで高速 computer use の Skydive を提供開始。",
+   "openai-skydive"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-code-2-1-347",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.347：破壊的変更が複数",
+   "source": "Anthropic（Claude Code）",
+   "date": "12/14",
+   "points": [
+    "Bash の allow ルール（例 `Bash(rm *)`）は xargs 経由では適用されず確認が出る。`CLAUDE_CONFIG_DIR` 設定時は `~/.claude` の指示を読まなくなる",
+    "`/eval-builder`（有料プランでベータ）を追加。過去の PR で `/code-review` を試し、`REVIEW.md` の変更が効くか確かめられる。home や全ディスクへの `rm` を拒否する検査も追加"
+   ],
+   "impact": "Claude Code を CI や共通設定で使っている場合、更新前に `CLAUDE_CONFIG_DIR`、社内 CA の TLS 証明書、Bash allow ルールを確認する。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": {
+    "type": "compare",
+    "title": "2.1.347 の破壊的変更",
+    "cols": [
+     "変更前",
+     "変更後"
+    ],
+    "rows": [
+     [
+      "xargs 経由の rm / sed",
+      "ok allow ルールで通る",
+      "warn 確認が出る（-p では拒否）"
+     ],
+     [
+      "CLAUDE_CONFIG_DIR 設定時",
+      "ok ~/.claude の指示も読む",
+      "warn 読まない（@import で復旧）"
+     ],
+     [
+      "CA 証明書でない中間証明書",
+      "ok 信頼される",
+      "no TLS 拒否"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "claude-plugins-api-ga",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Plugins API がベータ終了、ヘッダー不要に",
+   "source": "Claude Platform リリースノート",
+   "date": "12/14",
+   "points": [
+    "Plugins API が beta から正式提供になり、`ce-plugins-2026-09-01` ベータヘッダーが不要になった。ヘッダーなしでも有効な `anthropic-version` ヘッダーは必要",
+    "Claude Enterprise の組織は、プラグインの一覧取得、自前パイプラインからの新版公開、利用者の制御を API で行える"
+   ],
+   "impact": "応答の `content_scan.reason` の値がヘッダーなしだとアンダースコア区切り（`credential_exposure`）になる。値を比較しているコードは SDK 更新前に確認する。",
+   "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/manage-claude/plugins-api?design-rev=5",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "openai-skydive",
+   "topic": "dev",
+   "story": "openai-skydive",
+   "storyTitle": "OpenAI の Skydive（ChatGPT の高速 computer use）",
+   "title": "OpenAI が Mac 操作の Skydive を提供開始",
+   "source": "OpenAI",
+   "date": "12/14",
+   "points": [
+    "ChatGPT の macOS デスクトップアプリで、画面を映像として見ながら音声・テキストで PC を操作する。従来の computer use より応答が 17 倍（Fastest は 26 倍）速いと発表",
+    "Pro は EEA・英国・スイス除く、Business Premium は全世界で提供。Windows や上記地域は「まもなく」"
+   ],
+   "impact": "利用枠は ChatGPT/Codex と共通で、Business Premium は全部使うと週 5 時間相当。社内展開は枠の消費に注意。",
+   "url": "https://openai.com/index/meet-skydive/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill",
+   "deadline": null,
+   "figure": {
+    "type": "stats",
+    "title": "Skydive の発表値（OpenAI）",
+    "items": [
+     {
+      "value": "17×",
+      "label": "応答速度（Default）"
+     },
+     {
+      "value": "11分→約2分",
+      "label": "OSWorld 2.1 の 1 タスク"
+     },
+     {
+      "value": "5時間/週",
+      "label": "Business Premium の目安"
+     }
+    ]
+   }
+  },
+  {
+   "id": "deepseek-v4-1-flash-1214",
+   "topic": "local",
+   "story": "deepseek-v4-1-flash",
+   "storyTitle": "DeepSeek V4.1 Flash",
+   "title": "DeepSeek-V4.1-Flash-1214 を MIT で公開",
+   "source": "DeepSeek（Hugging Face）",
+   "date": "12/14",
+   "points": [
+    "1017 版からの更新版。並列ツール呼び出しで往復を減らし、出力長はほぼ同じまま完了時間を短縮したとしている",
+    "自社公表の Terminal-Bench 4.1 は 39.2→61.1。Claude Opus 5.5 は 66.4 と記載。ライセンスは MIT"
+   ],
+   "impact": "",
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/deepseek-ai/DeepSeek-V4.1-Flash-1214.png",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "pfn-unauthorized-access",
+   "topic": "sec",
+   "story": "pfn-breach",
+   "storyTitle": "PFN への不正アクセス",
+   "title": "PFN に不正アクセス、PFCP とプリロカ停止",
+   "source": "ITmedia AI＋（PFN 発表）",
+   "date": "12/14",
+   "points": [
+    "開発者向けシステムのアカウントが不正取得され、顧客情報を含むソースコード・ファイルの一部が漏えいした可能性。12/11 に緊急停止",
+    "法人向けクラウド PFCP と AI ローカライズ基盤プリロカが提供停止中。カード決済への影響は確認されていない"
+   ],
+   "impact": "PFCP の利用企業は PFN からの個別連絡を確認し、認証情報の再発行状況を確かめる。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/14/2000003998/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/14/2000003998/10014617/2048",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "Claude Code と adb でリグレッションテストをほぼ自動化",
+   "where": "Zenn",
+   "date": "12/13",
+   "heat": "♡ 72",
+   "summary": "手順を Claude Code のスキルにまとめ、実行のたびに直していった結果、1 回あたりの人の工数が 30 分以下になったと投稿者が報告している。",
+   "code": "",
+   "url": "https://zenn.dev/kauche/articles/8bf74bb1e73085"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Google Antigravity CLI が 25 MB のログで 287 GB を書き込んだとの報告",
+   "origin": "Hacker News（約 450 点）で共有された GitHub issue",
+   "note": "HN の投稿とコメントで issue の存在は確認できたが、issue 本体は開けず、再現条件や Google の見解は確認できなかった。",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "GPT-6.3 Astra は「low か medium」で使って――OpenAI 製品責任者",
+   "where": "ITmedia AI＋",
+   "date": "12/14",
+   "desc": "利用枠をすぐ使い切るとの声に対し、日常のタスクは low か medium で足りるとの推奨と、Artificial Analysis の評価を紹介。API 価格は入力 8 ドル／出力 40 ドル（100 万トークン）。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/14/2000003988/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/14/2000003988/10014583/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   0
+  ],
+  [
+   "Meta AI",
+   0
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
