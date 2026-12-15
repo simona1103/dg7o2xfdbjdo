@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-16",
+ "weekday": "水",
+ "headline": "Copilot コードレビューの既定が 1/14 に Adaptive へ、ChatGPT は Codex と枠共通化",
+ "generatedAt": "06:58",
+ "keyPoints": [
+  [
+   "Copilot コードレビューの Max・Adaptive が GA。Adaptive は 12/31 まで 30% 引きで、1/14 から既定になる。",
+   "copilot-code-review-ga-1215"
+  ],
+  [
+   "Claude Code 2.1.348 は hooks に添付情報を追加し、2.1.347 の回帰を修正した。",
+   "claude-code-2-1-348"
+  ],
+  [
+   "ChatGPT は Chat と Work を統合し、Plus・Pro・Business で Codex と利用枠を共通化した。",
+   "chatgpt-chat-work-merge"
+  ]
+ ],
+ "news": [
+  {
+   "id": "copilot-code-review-ga-1215",
+   "lead": true,
+   "topic": "dev",
+   "story": "copilot-code-review",
+   "storyTitle": "GitHub Copilot コードレビューの努力レベルと料金",
+   "title": "Copilot コードレビューで Max と Adaptive が GA",
+   "source": "GitHub Changelog",
+   "date": "12/15",
+   "points": [
+    "Adaptive・Max・Secret Protection AI Scan など 5 機能が GA。Adaptive は PR ごとに Lite/Balanced/Max を自動選択する。",
+    "Adaptive の自動レビューは 12/31（PT 23:59）まで 30% 引き。2027/1/14 から既定が Balanced から Adaptive に変わる。"
+   ],
+   "impact": "既定の努力レベルが 1/14 に変わり Max は AI クレジット消費が大きいので、Balanced のままにしたいリポジトリは設定で明示しておく。",
+   "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+   "reactions": [],
+   "image": "https://blog.github.com/media/changelog/copilot-code-review-max-adaptive-security-scans-and-holiday-discount/header.jpeg",
+   "deadline": {
+    "from": "2026-12-15",
+    "date": "2027-01-14",
+    "label": "Copilot コードレビューの既定が Balanced から Adaptive に変更"
+   },
+   "figure": {
+    "type": "timeline",
+    "title": "Adaptive レビューの日程",
+    "today": "2026-12-16",
+    "points": [
+     {
+      "date": "2026-12-15",
+      "label": "GA・30% 引き開始"
+     },
+     {
+      "date": "2026-12-31",
+      "label": "30% 引き終了（PT 23:59）",
+      "emph": true
+     },
+     {
+      "date": "2027-01-14",
+      "label": "既定が Adaptive に変更",
+      "emph": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "claude-code-2-1-348",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.348：hooks に添付情報など",
+   "source": "Claude Code",
+   "date": "12/15",
+   "points": [
+    "`UserPromptSubmit` hooks の入力に `attachments`（画像・文書、画像はファイルパス付き）を追加。`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` で `claude -p` が壊れた `~/.claude.json` を復元できる。",
+    "2.1.347 の回帰を修正：HTTP MCP サーバーのツール消失、ゲートウェイ越しの新モデルで全メッセージが失敗する問題、auto mode の誤ブロックなど。"
+   ],
+   "impact": "2.1.347 を使っていてゲートウェイ経由や MCP で不具合が出ていた場合は更新する。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+   "reactions": [],
+   "image": "",
+   "figure": null
+  },
+  {
+   "id": "platform-limited-sandbox-1215",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Managed Agents の制限付き sandbox で API 呼び出しを段階的に拒否",
+   "source": "Platform リリースノート",
+   "date": "12/15",
+   "points": [
+    "Claude Managed Agents のクラウド sandbox（ネットワーク制限あり）から Claude API を呼ぶ際、他組織の API キーを使う呼び出しなどが 400/403/404 で拒否され始めた。段階的に反映される。",
+    "同日、Google Cloud 上の Claude Models で API tracing が利用可能に。12/16 には advisor tool の呼び出しと Managed Agents の compaction も tracing の対象になった。"
+   ],
+   "impact": "sandbox 内から別組織のキーで API を呼んでいる処理は、sandbox の外へ移す。compaction の使用量を span から読むクエリは更新が必要。",
+   "url": "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/managed-agents/limited-sandbox-api-calls?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "chatgpt-chat-work-merge",
+   "topic": "dev",
+   "story": "chatgpt-chat-work",
+   "storyTitle": "ChatGPT の Chat と Work の統合・Codex との利用枠共通化",
+   "title": "ChatGPT の Chat と Work を統合、Codex と利用枠を共通化",
+   "source": "ITmedia（OpenAI 発表）",
+   "date": "12/14",
+   "points": [
+    "Chat と Work のタブを廃止し 1 つの会話に統合。Pro から順次、Plus・Business へ。Enterprise は数週間以内にβ版。",
+    "Plus・Pro・Business は ChatGPT と Codex の利用枠が共通化され、トークン単位で計測。Instant のテキスト対話は枠を使い切っても無制限。"
+   ],
+   "impact": "Codex を使っているチームは、ChatGPT での利用が同じ枠を消費する。「設定」→「使用状況」で残量を確認する。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/15/2000004027/",
+   "reactions": [
+    "Hacker News で議論（OpenAI のリリースノート）"
+   ],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/15/2000004027/10014747/2048",
+   "figure": null
+  },
+  {
+   "id": "gemini-decision-2",
+   "topic": "model",
+   "story": "decision-models",
+   "storyTitle": "判断特化AIモデル",
+   "title": "Google が Gemini Decision 2 を公開",
+   "source": "Google DeepMind",
+   "date": "12/15",
+   "points": [
+    "入力（テキスト・画像・音声・動画・PDF）に固定の質問を投げ、各選択肢の確率スコアを 1 回で返す判断特化モデル。Gemini Decisions API で利用でき、出力トークン課金なし。",
+    "Artificial Analysis Decision Index でトップタイの 79、API 遅延は 120〜170 ms。価格は Decision 1 と同じ入力 100 万トークン $0.10。"
+   ],
+   "impact": "分類・スコアリング用途で、生成モデルより低コスト・低遅延の代替になるか Google AI Studio で検証できる。",
+   "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+   "reactions": [],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png",
+   "figure": null
+  },
+  {
+   "id": "copilot-kimi-k3-1-pro",
+   "topic": "dev",
+   "story": "copilot-models",
+   "storyTitle": "GitHub Copilot の対応モデル",
+   "title": "Kimi K3.1 Pro が GitHub Copilot で GA",
+   "source": "GitHub Changelog",
+   "date": "12/15",
+   "points": [
+    "Moonshot AI のオープンウェイトモデル。VS Code、Visual Studio、Copilot CLI、JetBrains、Xcode などで選べる。使用量は GitHub AI Credits で課金。",
+    "Business / Enterprise では既定で無効。ポリシー設定で有効化する。年額（premium requests）契約には含まれない。"
+   ],
+   "impact": "組織で有効化する前に、オープンウェイトモデルのセキュリティ・データガバナンス要件を確認する。",
+   "url": "https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+   "reactions": [],
+   "image": "https://blog.github.com/media/changelog/kimi-k3-1-pro-is-now-available-in-github-copilot/header-kimi-k3-1-pro.png",
+   "figure": null
+  },
+  {
+   "id": "anthropic-embedded-evaluators-policy",
+   "topic": "sec",
+   "story": "anthropic-evaluators",
+   "storyTitle": "独立評価者を frontier AI 企業に組み込む政策",
+   "title": "Anthropic、独立評価者の組み込み義務化を提言",
+   "source": "Anthropic",
+   "date": "12/15",
+   "points": [
+    "frontier モデルの開発企業内に独立検証機関（IVO）を組み込み、内部の安全担当に近いアクセスを与える法制度の 7 原則を公開。2027 年中の立法を求める。",
+    "対象は AI 売上または開発支出が基準を超える企業で、10^25 FLOPs 超で学習したモデル。すでに METR のチームを社内に受け入れている。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+   "reactions": [],
+   "image": "https://assets.claude.com/8b97bc734afd803d127c621680d270f04e9a56f6.jpg",
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Anthropic と OpenAI の Go SDK で、バイナリが 75 MB 増えたという報告",
+   "origin": "Hacker News（128 点）の投稿。ブログ記事へのリンク",
+   "note": "HN の投稿とコメントの存在は確認できたが、記事本体（jo3-l.dev）は開けず、数値や原因は確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=50906767"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Sakana AI、オープンソースのコーディングエージェント「Sakana Code」を公開",
+   "where": "ITmedia AI+",
+   "date": "12/15",
+   "desc": "Apache 2.0 のコアエンジンと CLI を GitHub で公開。標準モデル Fugu Max v2 は入力 $1 / 出力 $4.5（100 万トークン）。2027/1/31 まで先着 5000 アカウントに $10 分の無料クレジット。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/15/2000004039/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/15/2000004039/10014779/2048"
+  },
+  {
+   "title": "OpenAI、国家サイバー統括室とサイバーセキュリティで協力覚書",
+   "where": "ITmedia AI+",
+   "date": "12/16",
+   "desc": "AI 悪用の動向やゼロデイ脆弱性の情報共有、研修で連携。地域金融機関と医療機関に総額 500 万ドル相当の API クレジットを提供する取り組みも日本で展開。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/16/2000004059/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/16/2000004059/10000203/2048"
+  },
+  {
+   "title": "Claude で「自分用スマホウィジェット」を作成、iPhone・Android 対応",
+   "where": "ITmedia AI+",
+   "date": "12/15",
+   "desc": "Pro・Max・Ultra プランでベータ提供。Claude に頼むだけでウィジェットを作れる。共有は未対応、健康・金融系コネクタの多くも非対応。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/15/2000004035/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/15/2000004035/10014774/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   0
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
