@@ -43,7 +43,7 @@ async function loadIndex() {
 function normIssue(j, date) {
   const news = arr(j.news).filter((n) => n && n.id).map((n) => ({
     id: str(n.id), lead: !!n.lead, topic: str(n.topic), story: str(n.story), title: str(n.title), source: str(n.source), date: str(n.date),
-    points: arr(n.points).map(str).filter(Boolean), impact: str(n.impact), figure: n.figure && typeof n.figure === "object" ? n.figure : null,
+    points: arr(n.points).map(str).filter(Boolean), figure: n.figure && typeof n.figure === "object" ? n.figure : null,
     url: safeUrl(n.url), reactions: arr(n.reactions).map(str), image: safeImg(n.image), deadline: validDeadline(n.deadline) }))
     .map((n) => (n.points.length ? n : { ...n, points: [""] }));
   return {
@@ -172,7 +172,7 @@ const figure = (f) => {
 function tile(n, small) {
   const name = (n.source || n.where || "").replace(/ (リリースノート|CHANGELOG|Changelog)$/, "");
   const big = small ? 20 : 17, y = small ? 56 : 50;
-  return `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="var(--chip)"/><rect width="5" height="90" fill="${tColor(n.topic)}"/>
+  return `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="var(--chip)"/>
     <text x="16" y="${y}" font-size="${textW(name, big) > 132 ? 15.5 : big}" font-weight="700" fill="var(--ink-2)">${esc(name)}</text>
     ${small ? "" : `<text x="16" y="70" font-size="11" fill="var(--ink-3)">${esc(host(n.url))}</text>`}</svg>`;
 }
@@ -185,139 +185,128 @@ function thumb(n, small) {
 function followChip(n, iss) {
   if (!n.story) return "";
   const st = allItems.filter((x) => x.story === n.story); const earlier = st.filter((x) => x.issue < iss.date);
-  return earlier.length ? `<a class="chip thread" href="#t-${esc(n.story)}">続報 · ${esc(STORIES[n.story] || n.story)} ${st.length} 件目</a>` : "";
+  return earlier.length ? `<a class="chip thread" href="#t-${esc(n.story)}">続報 · ${esc(STORIES[n.story] || n.story)}（${st.length} 件目）</a>` : "";
 }
-function card(n, iss) {
-  return `<article class="card${n.image ? " has-img" : ""}" id="i-${esc(n.id)}" data-topic="${esc(n.topic)}">
+// トップも同じ形の記事にする（絞り込みの対象をそろえるため）。画像は右に小さく、切らずに出す
+function card(n, iss, isLead) {
+  return `<article class="card${isLead ? " lead panel o2" : ""}${n.image ? " has-img" : ""}" id="i-${esc(n.id)}" data-topic="${esc(n.topic)}">
     <div class="card-main"><div class="cb">
-      <div class="byline"><b>${esc(n.source)}</b><span>${esc(n.date)}</span></div>
-      <h3>${inline(n.title)}</h3>
+      ${isLead ? '<span class="kicker">トップ</span>' : ""}
+      <h3><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${inline(n.title)}</a></h3>
+      <div class="byline"><b>${esc(n.source)}</b><span>${esc(n.date)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">一次情報：${esc(host(n.url))}</a></div>
       <ul class="points">${n.points.filter(Boolean).map((p) => `<li>${inline(p)}</li>`).join("")}</ul>
-      ${n.impact ? `<div class="impact"><b>実務では</b>${inline(n.impact)}</div>` : ""}
     </div>${n.image ? thumb(n) : ""}</div>
     ${n.figure ? `<div class="card-fig">${figure(n.figure)}</div>` : ""}
-    <div class="card-foot"><div class="tags">${chip(n.topic)}${followChip(n, iss)}</div>
-      <div class="links"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">一次情報：${esc(host(n.url))}</a>${(n.reactions || []).map((r) => `<span>反応：${esc(r)}</span>`).join("")}</div></div></article>`;
+    <div class="card-foot"><div class="tags">${chip(n.topic)}${followChip(n, iss)}${(n.reactions || []).map((r) => `<span class="react">反応：${esc(r)}</span>`).join("")}</div></div></article>`;
 }
-let trendArgs = null;
-function viewDash(iss) {
+const SOON_DAYS = 7;
+const daysText = (left) => (left === 0 ? "今日" : `あと ${left} 日`);
+function viewDash(iss, prevIss) {
   const i = dates.indexOf(iss.date);
   const prev = dates[i + 1], next = dates[i - 1];
   const pos = INDEX.findIndex((e) => e.date === iss.date); const win = INDEX.slice(Math.max(0, pos - 13), pos + 1);
-  const me = INDEX[pos], before = INDEX[pos - 1];
   const ok = iss.sources.filter((s) => s[1]).length, miss = iss.sources.filter((s) => !s[1]).map((s) => s[0]);
+  const prevMiss = new Set(prevIss ? prevIss.sources.filter((s) => !s[1]).map((s) => s[0]) : []);
+  const newMiss = miss.filter((x) => !prevMiss.has(x)), keptMiss = miss.filter((x) => prevMiss.has(x));
   const lead = iss.news.find((n) => n.lead) || iss.news[0];
-  if (!lead) return `<header class="dhead"><div class="dhead-top"><span class="issue-no"><b>${esc(iss.date.replaceAll("-", "."))}（${esc(iss.weekday)}）</b>号</span></div><h1>${esc(iss.headline || "報告する新着はありませんでした")}</h1></header>`;
   const rest = iss.news.filter((n) => n !== lead);
-  const follow = iss.news.filter((n) => n.story && allItems.some((x) => x.story === n.story && x.issue < iss.date));
   const deadlines = allItems.filter((x) => x.deadline && x.issue <= iss.date && T(x.deadline.date) >= T(iss.date))
+    .map((x) => ({ ...x, left: Math.round((T(x.deadline.date) - T(iss.date)) / dayMs) }))
     .sort((a, b) => a.deadline.date.localeCompare(b.deadline.date));
-  const nextDl = deadlines[0]; const dlDays = nextDl ? Math.round((T(nextDl.deadline.date) - T(iss.date)) / dayMs) : null;
+  const soon = deadlines.filter((x) => x.left <= SOON_DAYS);
   const [y, m, d] = iss.date.split("-");
-  const diff = before ? me.n - before.n : 0;
   const stories = [...new Set(allItems.filter((x) => x.story && x.issue <= iss.date).map((x) => x.story))]
     .map((s) => ({ s, its: allItems.filter((x) => x.story === s && x.issue <= iss.date).sort((a, b) => a.issue.localeCompare(b.issue)) }))
     .filter((o) => o.its.length > 1).sort((a, b) => b.its[b.its.length - 1].issue.localeCompare(a.its[a.its.length - 1].issue));
-  const tc = topicCount(iss.news); const tmax = Math.max(1, ...Object.values(tc));
+  const before = INDEX[pos - 1], diff = before ? INDEX[pos].n - before.n : null;
+  const sparse = rest.length === 0;   // トップ以外の記事が無い号（1 件・0 件）は左の列が空くので、国内・未確認を左へ上げる
+  const tc = topicCount(iss.news);
   const presentTopics = Object.keys(TOPICS).filter((t) => tc[t]);
-  const sampleDays = win.filter((e) => e.sample).length;
-  trendArgs = [win, iss.date];
+  const meta = [esc(iss.generatedAt) + " 生成", iss.durationSec ? (iss.durationSec / 60).toFixed(1) + " 分" : "", iss.costUsd ? "$" + iss.costUsd.toFixed(2) : ""].filter(Boolean).join(" · ");
 
-  return `
-  ${iss.sample ? '<p class="sample-note">見本の号です。過去号の見え方を確かめるために、実在の発表をもとに組み立てました。</p>' : ""}
-  <header class="dhead">
-    <div class="dhead-top"><span class="issue-no"><b>${y}.${m}.${d}（${iss.weekday}）</b>号</span>
-      <span class="pills">${prev ? `<a class="pill" href="#d${prev}">← ${md(prev)}</a>` : '<span class="pill off">←</span>'}${next ? `<a class="pill" href="#d${next}">${md(next)} →</a>` : '<span class="pill off">→</span>'}
-        <span class="pill">${[esc(iss.generatedAt) + " 生成", iss.durationSec ? (iss.durationSec / 60).toFixed(1) + " 分" : "", iss.costUsd ? "$" + iss.costUsd.toFixed(2) : ""].filter(Boolean).join(" · ")}</span></span></div>
-    <h1>${esc(iss.headline)}</h1>
-  </header>
-
-  <div class="kpis">
-    <a class="kpi" href="#news"><span class="lab">主要ニュース</span><span class="val">${iss.news.length}<small>件</small></span>
-      <span class="sub">${before ? `前号比 <span class="${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : diff < 0 ? "−" : "±"}${Math.abs(diff)}</span>` : "—"}</span>${spark(win.map((e) => e.n))}</a>
-    <a class="kpi" href="#news" data-filter="claude"><span class="lab">Claude 関連</span><span class="val">${tc.claude || 0}<small>件</small></span>
-      <span class="sub">${iss.news.length ? Math.round((tc.claude || 0) / iss.news.length * 100) : 0}% · 最優先</span>${spark(win.map((e) => e.topics.claude || 0), "var(--t-claude)")}</a>
-    <a class="kpi" href="#watch"><span class="lab">続報</span><span class="val">${follow.length}<small>件</small></span><span class="sub">過去号の続き</span></a>
-    <a class="kpi" href="#unverified"><span class="lab">未確認の話題</span><span class="val">${iss.unverified.length}<small>件</small></span><span class="sub">一次情報なし</span></a>
-    ${nextDl ? `<a class="kpi warn" href="#deadlines"><span class="lab">次の期限</span><span class="val">${dlDays}<small>日後</small></span><span class="sub">${md(nextDl.deadline.date)} ${esc(nextDl.deadline.label)}</span></a>`
-      : `<div class="kpi"><span class="lab">次の期限</span><span class="val">—</span><span class="sub">期限のある発表なし</span></div>`}
-    <a class="kpi" href="#sources"><span class="lab">情報源</span><span class="val">${ok}<small>/${iss.sources.length}</small></span>
-      <span class="sub">${miss.length ? "取得できず：" + esc(miss.join("、")) : "欠落なし"}</span>${spark(win.map((e) => e.ok / e.total), miss.length ? "var(--warn)" : "var(--ok)")}</a>
-  </div>
-
-  <div class="dash">
-    <div class="stack c8">
-    <article class="panel o1" id="i-${esc(lead.id)}">
-      ${lead.image ? thumb(lead) : ""}
-      <div class="lead"><span class="kicker">トップ</span><h3>${inline(lead.title)}</h3>
-        <div class="byline"><b>${esc(lead.source)}</b><span>${esc(lead.date)}</span>${chip(lead.topic)}${followChip(lead, iss)}</div>
-        <ul class="points">${lead.points.map((p) => `<li>${inline(p)}</li>`).join("")}</ul>
-        ${lead.impact ? `<div class="impact"><b>実務では</b>${inline(lead.impact)}</div>` : ""}
-        ${figure(lead.figure)}
-        <div class="links"><a href="${esc(lead.url)}" target="_blank" rel="noopener noreferrer">一次情報：${esc(host(lead.url))}</a>${(lead.reactions || []).map((r) => `<span>反応：${esc(r)}</span>`).join("")}</div>
-      </div>
-    </article>
-    <section class="panel o4" id="news"><div class="ph"><h2>主要ニュース <span class="count">${rest.length} 件</span></h2>
-      <div class="filters" id="nf" role="group" aria-label="トピックで絞り込む"><button type="button" aria-pressed="true" data-k="">すべて</button>${presentTopics.map((t) => `<button type="button" aria-pressed="false" data-k="${t}" style="--c:${tColor(t)}"><i></i>${esc(tName(t))}</button>`).join("")}</div></div>
-      <div class="pb"><p class="note">一次情報で確認できた内容だけを載せています。画像は元記事の OGP 画像です。</p>
-        ${rest.length ? `<div class="cards">${rest.map((n) => card(n, iss)).join("")}</div>` : '<p class="empty">トップ以外の記事はありません。</p>'}</div></section>
-
-    </div>
-
-    <div class="stack c4">
-      <section class="panel o2"><div class="ph"><h2>今日の要点</h2></div><div class="pb">
-        <ol class="keys">${iss.keyPoints.map(([k, id]) => `<li><a href="#i-${esc(id)}" data-jump="${esc(id)}">${inline(k)}</a></li>`).join("")}</ol></div></section>
-      <section class="panel o3 h6" id="deadlines"><div class="ph"><h2>期限ウォッチ</h2><span class="m">施行日・提供終了日など</span></div><div class="pb">
-        ${deadlines.length ? `<div class="dl">${deadlines.map((x) => { const tot = T(x.deadline.date) - T(x.deadline.from), done = Math.min(1, Math.max(0, (T(iss.date) - T(x.deadline.from)) / tot));
-          const left = Math.round((T(x.deadline.date) - T(iss.date)) / dayMs);
-          return `<div class="dl-item"><div class="dl-top"><a href="#d${x.issue}" data-focus="${esc(x.id)}">${esc(x.deadline.label)}</a><span class="dl-days">あと ${left} 日</span></div>
-            <div class="prog" role="img" aria-label="発表から期限までの ${Math.round(done * 100)}% が経過"><span style="width:${(done * 100).toFixed(0)}%"></span></div>
-            <div class="dl-meta"><span>${md(x.deadline.from)} 発表</span><span>${md(x.deadline.date)}</span></div></div>`; }).join("")}</div>`
-          : '<p class="empty">期限のある発表はありません。</p>'}</div></section>
-      <section class="panel o3 h6" id="watch"><div class="ph"><h2>続報ウォッチ</h2><span class="m">複数の号にまたがる話題</span></div><div class="pb">
-        ${stories.length ? `<ul class="watch">${stories.slice(0, 4).map(({ s, its }) => { const last = its[its.length - 1];
-          return `<li><div class="w-top"><a href="#t-${esc(s)}">${esc(STORIES[s] || s)}</a><span class="chip">${its.length} 件</span></div>
-            <span class="w-last">${md(last.issue)}：${inline(last.title)}</span>
-            <div class="steps" aria-hidden="true">${its.map((x) => `<span class="${x.issue === iss.date ? "on" : ""}"></span>`).join("")}</div></li>`; }).join("")}</ul>`
-          : '<p class="empty">まだありません。</p>'}</div></section>
-      <section class="panel o5 h6"><div class="ph"><h2>トピック構成</h2><span class="m mono">${iss.news.length} 件</span></div><div class="pb">
-        <div class="tbars">${Object.keys(TOPICS).map((t) => `<div class="tbar" style="--c:${tColor(t)}"><span>${esc(tName(t))}</span><span class="tr"><span style="width:${((tc[t] || 0) / tmax * 100).toFixed(0)}%"></span></span><span class="n">${tc[t] || 0}</span></div>`).join("")}</div></div></section>
-      <section class="panel o7" id="domestic"><div class="ph"><h2>国内の解説・事例</h2><span class="m mono">${iss.domestic.length} 件</span></div><div class="pb">
-        ${iss.domestic.length ? `<ul class="dom">${iss.domestic.map((x) => `<li>${thumb({ ...x, topic: "biz" }, true)}<div><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${inline(x.title)}</a><span class="d">${inline(x.desc)}</span><span class="m">${esc(x.where)} · ${esc(x.date)}${x.image ? " · 画像：" + esc(host(x.url)) : ""}</span></div></li>`).join("")}</ul>`
-          : '<p class="empty">この号では取り上げていません。</p>'}</div></section>
-      <section class="panel o5 h6" id="sources"><div class="ph"><h2>取得状況</h2><span class="m mono">${ok}/${iss.sources.length}</span></div><div class="pb">
-        <div class="srcs">${iss.sources.map(([nm, k]) => `<div class="${k ? "" : "bad"}"><span class="dot"></span>${esc(nm)}</div>`).join("")}</div>
-        <div class="uptime">${spark(win.map((e) => e.ok / e.total), "var(--ok)")}<span>直近 ${win.length} 日の取得率 ${(win.reduce((a, e) => a + e.ok, 0) / win.reduce((a, e) => a + e.total, 0) * 100).toFixed(0)}%</span></div></div></section>
-    </div>
-
-    <section class="panel c12 o6" id="tips"><div class="ph"><h2>SNS で話題の使い方・Skills <span class="count">${iss.tips.length} 件</span></h2><span class="m">Zenn・Qiita・Hacker News・Reddit で反応が多かった実践例。手順は投稿者のもので、動作は検証していません</span></div>
+  // 使い方と未確認の話題。新着が 0 件の号では左の列が空くので、そちらへ上げる
+  const tipsPanel = (cls) => `
+    <section class="panel ${cls}" id="tips"><div class="ph"><h2>SNS で話題の使い方・Skills <span class="count">${iss.tips.length} 件</span></h2><span class="m">手順は投稿者のもので、動作は検証していません</span></div>
       <div class="pb">${iss.tips.length ? `<ol class="lb">${iss.tips.map((t, k) => `<li><span class="rank">${k + 1}</span><div style="min-width:0">
         <div class="lb-meta"><span class="kind">${esc(t.kind)}</span><span>${esc(t.where)} · ${esc(t.date)}</span></div>
         <h3>${inline(t.title)}</h3><p>${inline(t.summary)}</p>${t.code ? `<pre>${esc(t.code)}</pre>` : ""}</div>
         <div class="lb-heat"><span>${esc(t.heat)}</span>${t.sample ? '<span class="flag">見本</span>' : `<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">元の投稿</a>`}</div></li>`).join("")}</ol>`
-        : '<p class="empty">この号では取り上げていません。</p>'}</div></section>
-
-    <section class="panel c6 o8" id="unverified"><div class="ph"><h2>話題・未確認 <span class="count">${iss.unverified.length} 件</span></h2><span class="m">一次情報が見つからなかった話題</span></div><div class="pb">
+        : '<p class="empty">この号にはありません。</p>'}</div></section>`;
+  const unvPanel = (cls) => `
+    <section class="panel ${cls}" id="unverified"><div class="ph"><h2>一次情報で確認できていない話題 <span class="count">${iss.unverified.length} 件</span></h2></div><div class="pb">
       ${iss.unverified.length ? iss.unverified.map((u) => `<div class="unv"><span class="label">一次情報未確認</span><h3>${inline(u.title)}</h3><p>${inline(u.note)}</p>
-        <p>出どころ：<a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(u.origin)}</a></p></div>`).join("") : '<p class="empty">ありません。</p>'}</div></section>
+        <p>出どころ：<a href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(u.origin)}</a></p></div>`).join("") : '<p class="empty">この号にはありません。</p>'}</div></section>`;
+  const extras = (cls) => { const ps = [iss.unverified.length ? unvPanel : null, iss.tips.length ? tipsPanel : null].filter(Boolean);
+    return ps.map((f) => f(cls || (ps.length === 1 ? "c12 o8" : "c6 o8"))).join(""); };
+  const domPanel = `<section class="panel o5" id="domestic"><div class="ph"><h2>国内の解説・事例</h2><span class="m mono">${iss.domestic.length} 件</span></div><div class="pb">
+        ${iss.domestic.length ? `<ul class="dom">${iss.domestic.map((x) => `<li>${thumb({ ...x, topic: "biz" }, true)}<div><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${inline(x.title)}</a><span class="d">${inline(x.desc)}</span><span class="m">${esc(x.where)} · ${esc(x.date)}${x.image ? " · 画像：" + esc(host(x.url)) : ""}</span></div></li>`).join("")}</ul>`
+          : '<p class="empty">この号にはありません。</p>'}</div></section>`;
+  return `
+  ${iss.sample ? '<p class="sample-note">見本の号です。過去号の見え方を確かめるために、実在の発表をもとに組み立てました。</p>' : ""}
+  <header class="dhead">
+    <div class="dhead-top"><span class="issue-no"><b>${y}.${m}.${d}（${esc(iss.weekday)}）</b>号 · ${meta}</span>
+      <span class="pills">${prev ? `<a class="pill" href="#d${prev}">← ${md(prev)}</a>` : '<span class="pill off">←</span>'}${next ? `<a class="pill" href="#d${next}">${md(next)} →</a>` : '<span class="pill off">→</span>'}</span></div>
+    <h1>${esc(iss.headline || "報告する新着はありませんでした")}</h1>
+  </header>
 
-    <section class="panel c6 trend o9"><div class="ph"><h2>推移</h2><span class="m mono">直近 ${win.length} 日 · 主要ニュース件数</span></div><div class="pb">
-      <div class="trend-box">${trend(win, iss.date)}</div>
-      <div class="legend">${Object.keys(TOPICS).map((t) => `<span style="--c:${tColor(t)}"><i></i>${esc(tName(t))}</span>`).join("")}</div>
-      ${sampleDays ? `<p class="note" style="margin:8px 0 0">${win.length} 日のうち ${sampleDays} 日は見本の件数（薄い色）。棒を押すとその号を開きます（本文があるのは ${win.filter((e) => e.full).length} 号）。</p>` : ""}</div></section>
+  <div class="kpis">
+    <a class="kpi" href="#${lead ? "i-" + esc(lead.id) : "news"}"><span class="lab">新着（主要ニュース）</span><span class="val">${iss.news.length}<small>件</small></span>
+      <span class="sub">${[iss.news.length ? (diff == null ? "" : `前の号より ${diff > 0 ? "+" : diff < 0 ? "−" : "±"}${Math.abs(diff)} 件`) : `${iss.sources.length} の情報源のうち ${ok} から取得し、新着なし`,
+        iss.unverified.length ? `未確認の話題 ${iss.unverified.length} 件` : ""].filter(Boolean).join(" · ")}</span></a>
+    <a class="kpi${soon.length ? " warn" : ""}" href="#deadlines"><span class="lab">${SOON_DAYS} 日以内の期限</span><span class="val">${soon.length}<small>件</small></span>
+      <span class="sub">${soon.length ? soon.slice(0, 2).map((x) => `${daysText(x.left)}：${esc(x.deadline.label)}`).join("<br>") + (soon.length > 2 ? `<br>ほか ${soon.length - 2} 件` : "")
+        : deadlines.length ? `次は ${md(deadlines[0].deadline.date)}：${esc(deadlines[0].deadline.label)}` : "期限のある発表はありません"}</span></a>
+    <a class="kpi${newMiss.length ? " warn" : ""}" href="#sources"><span class="lab">取得状況</span><span class="val">${ok}<small>/ ${iss.sources.length}</small></span>
+      <span class="sub">${miss.length ? [newMiss.length ? esc(newMiss.join("、")) + " は取得できず" : "", keptMiss.length ? esc(keptMiss.join("、")) + " は前の号から続けて取得できず" : ""].filter(Boolean).join("<br>") : "すべて取得"}</span></a>
   </div>
-  <footer><span>Claude Managed Agents が ${esc(iss.generatedAt)} に生成 · 一次情報で確認できた内容だけを掲載</span>${(() => { const c = INDEX.filter((e) => e.date.slice(0, 7) === iss.date.slice(0, 7) && e.date <= iss.date).reduce((a, e) => a + e.cost, 0); return c ? `<span class="mono">今月の費用 $${c.toFixed(2)}</span>` : ""; })()}</footer>`;
+
+  ${presentTopics.length > 1 ? `<div class="topicbar" id="news"><span class="lab">トピック</span>
+    <div class="filters" id="nf" role="group" aria-label="トピックで絞り込む"><button type="button" aria-pressed="true" data-k="">すべて ${iss.news.length}</button>${presentTopics.map((t) => `<button type="button" aria-pressed="false" data-k="${t}" style="--c:${tColor(t)}"><i></i>${esc(tName(t))} ${tc[t]}</button>`).join("")}</div></div>`
+    : `<span id="news"></span>`}
+
+  <div class="dash">
+    <div class="stack c8">
+      ${lead ? card(lead, iss, true) : ""}
+      ${rest.length ? `<section class="panel o4" id="rest"><div class="ph"><h2>主要ニュース <span class="count">トップ以外 ${rest.length} 件</span></h2></div>
+        <div class="pb"><div class="cards">${rest.map((n) => card(n, iss)).join("")}</div></div></section>` : ""}
+      ${sparse ? domPanel + extras("o6") : ""}
+    </div>
+
+    <div class="stack c4">
+      ${iss.keyPoints.length ? `<section class="panel o1"><div class="ph"><h2>今日の要点</h2></div><div class="pb">
+        <ol class="keys">${iss.keyPoints.map(([k, id]) => `<li><a href="#i-${esc(id)}" data-jump="${esc(id)}">${inline(k)}</a></li>`).join("")}</ol></div></section>` : ""}
+      <section class="panel o3" id="deadlines"><div class="ph"><h2>期限ウォッチ</h2><span class="m">施行日・提供終了日など</span></div><div class="pb">
+        ${deadlines.length ? `<div class="dl">${deadlines.map((x) => { const tot = T(x.deadline.date) - T(x.deadline.from), done = Math.min(1, Math.max(0, (T(iss.date) - T(x.deadline.from)) / tot));
+          return `<div class="dl-item${x.left <= SOON_DAYS ? " soon" : ""}"><div class="dl-top"><a href="#d${x.issue}" data-focus="${esc(x.id)}">${inline(x.deadline.label)}</a><span class="dl-days">${daysText(x.left)}</span></div>
+            <div class="prog" role="img" aria-label="発表から期限までの ${Math.round(done * 100)}% が経過"><span style="width:${(done * 100).toFixed(0)}%"></span></div>
+            <div class="dl-meta"><span>${md(x.deadline.from)} 発表</span><span>${md(x.deadline.date)}</span></div></div>`; }).join("")}</div>`
+          : '<p class="empty">期限のある発表はありません。</p>'}</div></section>
+      <section class="panel o7" id="watch"><div class="ph"><h2>続報ウォッチ</h2><span class="m">複数の号にまたがる話題</span></div><div class="pb">
+        ${stories.length ? `<ul class="watch">${stories.slice(0, 4).map(({ s, its }) => { const last = its[its.length - 1];
+          return `<li><div class="w-top"><a href="#t-${esc(s)}">${esc(STORIES[s] || s)}</a><span class="chip">${its.length} 件</span></div>
+            <span class="w-last">${md(last.issue)}：${inline(last.title)}</span></li>`; }).join("")}</ul>`
+          : '<p class="empty">複数の号にまたがる話題はまだありません。</p>'}</div></section>
+      ${sparse ? "" : domPanel}
+      <section class="panel o9" id="sources"><div class="ph"><h2>取得状況</h2><span class="m mono">${ok}/${iss.sources.length}</span></div><div class="pb">
+        <div class="srcs">${iss.sources.map(([nm, k]) => `<div class="${k ? "" : "bad"}"><span class="dot"></span>${esc(nm)}${k ? "" : "（取得できず）"}</div>`).join("")}</div>
+        <div class="uptime">${spark(win.map((e) => e.ok / e.total), "var(--ok)")}<span>直近 ${win.length} 日の取得率 ${(win.reduce((a, e) => a + e.ok, 0) / win.reduce((a, e) => a + e.total, 0) * 100).toFixed(0)}%</span></div></div></section>
+    </div>
+
+    ${sparse ? "" : extras("")}
+  </div>
+  <footer><span>Claude Managed Agents が ${esc(iss.generatedAt)} に生成 · 主要ニュースは一次情報で確認できた内容だけを掲載 · 画像は元記事の OGP 画像</span>${(() => { const c = INDEX.filter((e) => e.date.slice(0, 7) === iss.date.slice(0, 7) && e.date <= iss.date).reduce((a, e) => a + e.cost, 0); return c ? `<span class="mono">今月の費用 $${c.toFixed(2)}</span>` : ""; })()}</footer>`;
 }
+let trendArgs = null;
 function drawTrend() { const box = $(".trend-box"); if (box && trendArgs && box.clientWidth) box.innerHTML = trend(trendArgs[0], trendArgs[1], box.clientWidth); }
 let resizeTimer = 0;
 window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawTrend, 150); });
+// 絞り込みはトップも対象にする（ボタンの件数と、画面に残る記事の数を一致させる）
 function wireDash() {
-  drawTrend();
   const nf = $("#nf"); if (!nf) return;
   const apply = (k) => { nf.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.k || "") === k)));
-    document.querySelectorAll("#news .card").forEach((c) => { c.hidden = !!k && c.dataset.topic !== k; }); };
+    document.querySelectorAll(".dash .card[data-topic]").forEach((c) => { c.hidden = !!k && c.dataset.topic !== k; });
+    const restPanel = $("#rest"); if (restPanel) restPanel.hidden = !restPanel.querySelector(".card:not([hidden])"); };
   nf.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) apply(b.dataset.k || ""); });
-  document.querySelectorAll("[data-filter]").forEach((a) => a.addEventListener("click", () => apply(a.dataset.filter)));
 }
 
 /* ---------- archive / topics / search ---------- */
@@ -334,8 +323,17 @@ function viewArchive() {
     }
     return `<div class="month"><h3>${y} 年 ${m} 月</h3><div class="cal">${cells}</div></div>`;
   };
+  // ダッシュボードから移した推移とトピック構成（直近 14 号）
+  const win = INDEX.slice(-14); trendArgs = [win, dates[0]];
+  const tsum = Object.fromEntries(Object.keys(TOPICS).map((t) => [t, win.reduce((a, e) => a + (e.topics[t] || 0), 0)]));
+  const tmax = Math.max(1, ...Object.values(tsum));
   return `<div class="pagehead"><h1>アーカイブ</h1><span class="m mono" style="color:var(--ink-3);font-size:12.5px">${dates.length} 号 · 主要 ${INDEX.reduce((a, e) => a + e.n, 0)} 件</span></div>
     <div class="dash">
+      <section class="panel c8 trend"><div class="ph"><h2>推移</h2><span class="m mono">直近 ${win.length} 号 · 主要ニュース件数</span></div><div class="pb">
+        <div class="trend-box">${trend(win, dates[0])}</div>
+        <div class="legend">${Object.keys(TOPICS).map((t) => `<span style="--c:${tColor(t)}"><i></i>${esc(tName(t))}</span>`).join("")}</div></div></section>
+      <section class="panel c4"><div class="ph"><h2>トピック構成</h2><span class="m mono">直近 ${win.length} 号 · ${Object.values(tsum).reduce((a, b) => a + b, 0)} 件</span></div><div class="pb">
+        <div class="tbars">${Object.keys(TOPICS).map((t) => `<div class="tbar" style="--c:${tColor(t)}"><span>${esc(tName(t))}</span><span class="tr"><span style="width:${(tsum[t] / tmax * 100).toFixed(0)}%"></span></span><span class="n">${tsum[t]}</span></div>`).join("")}</div></div></section>
       <section class="panel c6"><div class="ph"><h2>カレンダー</h2><span class="m">色が濃いほど主要ニュースが多い日</span></div><div class="pb">
         <div class="months">${months.map(cal).join("")}</div>
         <p class="note" style="margin:12px 0 0">日付を押すとその号を開きます。</p></div></section>
@@ -394,8 +392,11 @@ async function showDash(date, v) {
   if (!issueCache.has(d)) v.innerHTML = '<p class="empty">読み込み中…</p>';
   let iss;
   try { iss = await loadIssue(d); } catch { if (seq === routeSeq) v.innerHTML = '<p class="empty">この号を読み込めませんでした。時間をおいて開き直してください。</p>'; return false; }
+  const prevDate = dates[dates.indexOf(d) + 1];
+  let prevIss = null;
+  if (prevDate) { try { prevIss = await loadIssue(prevDate); } catch { prevIss = null; } }
   if (seq !== routeSeq) return false;
-  figSeq = 0; v.innerHTML = viewDash(iss); wireDash(); return true;
+  figSeq = 0; v.innerHTML = viewDash(iss, prevIss); wireDash(); return true;
 }
 async function route() {
   const h = location.hash.slice(1) || "latest"; const v = $("#view");
@@ -403,7 +404,7 @@ async function route() {
   if (inPage && $("#news")) return; // anchor inside the dashboard already on screen: let the browser scroll
   if (inPage) { setNav("issue"); if (await showDash(dates[0], v)) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: "start" }), 0); return; }
   let nav = "issue";
-  if (h === "archive") { ++routeSeq; v.innerHTML = viewArchive(); nav = "archive"; }
+  if (h === "archive") { ++routeSeq; v.innerHTML = viewArchive(); drawTrend(); nav = "archive"; }
   else if (h === "topics" || h.startsWith("t-")) { ++routeSeq; v.innerHTML = viewTopics(h.slice(2)); nav = "topics";
     if (h.startsWith("t-")) setTimeout(() => document.getElementById("th-" + h.slice(2))?.scrollIntoView({ block: "start" }), 0); }
   else if (h === "search") { ++routeSeq; v.innerHTML = viewSearch(); nav = "search"; runSearch();
@@ -431,7 +432,7 @@ document.addEventListener("keydown", (e) => {
   const btn = $("#theme"), order = ["auto", "light", "dark"], label = { auto: "自動", light: "ライト", dark: "ダーク" };
   let cur = "auto"; try { cur = localStorage.getItem("theme") || "auto"; } catch {}
   const set = (t) => { cur = t; if (t === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
-    btn.textContent = label[t]; try { localStorage.setItem("theme", t); } catch {} };
+    btn.textContent = "テーマ：" + label[t]; try { localStorage.setItem("theme", t); } catch {} };
   set(order.includes(cur) ? cur : "auto");
   btn.addEventListener("click", () => set(order[(order.indexOf(cur) + 1) % 3]));
 })();
