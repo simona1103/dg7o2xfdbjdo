@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-17",
+ "weekday": "木",
+ "headline": "Claude Code に MCP イベント購読、Platform は OTel が GA",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Claude Code 2.1.349 が MCP サーバーのイベント購読（ベータ）と Claude API ドキュメント検索プラグインを追加。",
+   "claude-code-2-1-349"
+  ],
+  [
+   "Claude Platform の OpenTelemetry 出力が GA になり、beta ヘッダーが不要に。",
+   "platform-otel-ga-rust-sdk-1216"
+  ],
+  [
+   "Google が審査制のサイバー防御モデル Gemini Titanium を発表。",
+   "gemini-titanium-1216"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-code-2-1-349",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.349：MCP イベント購読など",
+   "source": "Anthropic（GitHub Releases）",
+   "date": "12/16",
+   "points": [
+    "MCP サーバーからのイベント購読を追加（Pro・Max・Ultra でオプトインのベータ）。組み込みプラグイン「Claude Platform」が Claude API ドキュメントを検索する。",
+    "`CLAUDE_CODE_WEB_SEARCH_MODEL` で Web 検索を実行するモデルを選べる。回帰修正多数（2.1.350 はバグ修正のみ）。"
+   ],
+   "impact": "`deny` / `ask` ルールを使っているなら、2.1.347 で入った長い heredoc のコマンドが誤ってブロックされる問題の修正を取り込むため、2.1.349 以降へ更新する。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "platform-otel-ga-rust-sdk-1216",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Platform：OpenTelemetry 出力が GA、Rust SDK ベータ",
+   "source": "Claude Platform リリースノート",
+   "date": "12/16",
+   "points": [
+    "OpenTelemetry export がベータを終了し、telemetry destinations API の beta ヘッダー（`telemetry-destinations-2026-08-11`）が不要になった。Compliance API の Activity Feed には宛先 URL のスキーム・ホスト・ポートだけが記録される。",
+    "「Claude でサインイン」がベータ開始（Console でアクセス申請なしに作成、テストユーザー 10 人まで）。Rust SDK も公開ベータ（`cargo add anthropic`）。"
+   ],
+   "impact": "beta ヘッダーを付けている OTel 連携は、移行ガイドに沿ってヘッダーを外す。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/manage-claude/opentelemetry?design-rev=5",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "anthropic-model-hardware-standard-arm",
+   "topic": "claude",
+   "story": "model-hardware-standard",
+   "storyTitle": "Model Hardware Standard（AI エージェントが物理機器を操作する仕様）",
+   "title": "Anthropic と Arm、Model Hardware Standard を拡張",
+   "source": "Anthropic",
+   "date": "12/16",
+   "points": [
+    "Anthropic・HHMI Janelia・Arm が、AI エージェントが機器を安全に操作するための仕様 MHS（研究プレビュー）をセンサーからロボット、大規模なデバイス群まで広げた。",
+    "Arm はネットワーク機能を開発し、メモリの小さいチップ上でも動くようにした。MHS はオープンソース化の準備中で、詳細は後日発表。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+   "reactions": [],
+   "image": "https://assets.claude.com/d21ec8a92c5f5f5fe61cfaa1dde688b9598de4e4.jpg",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "claude-dev-rethinking-best-practices",
+   "topic": "claude",
+   "story": "claude-code-best-practices",
+   "storyTitle": "Claude Code のベストプラクティス",
+   "title": "Claude Code のベストプラクティスは「設定」へ",
+   "source": "claude.dev ブログ",
+   "date": "12/16",
+   "points": [
+    "プロンプトの工夫より、環境の設定が重要になったと整理。CLAUDE.md の IMPORTANT / NEVER は新しいモデルで逆効果になりうるので、`/doctor prompt-audit` で不要な指示を洗い出す。",
+    "守らせたいルールは deny ルール・hook・CI チェックにする。auto mode（現在の既定の許可モード）にも限界があると説明している。"
+   ],
+   "impact": "CLAUDE.md の肥大化している指示を見直し、「絶対に守る」ルールは `deny` / hook / CI へ移す。",
+   "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+   "reactions": [],
+   "image": "https://claude.dev/blog/rethinking-claude-code-best-practices/og.png",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "gemini-titanium-1216",
+   "topic": "sec",
+   "story": "gemini-titanium",
+   "storyTitle": "Google Gemini Titanium（サイバー防御特化モデル）",
+   "title": "Google、サイバー防御特化の Gemini Titanium",
+   "source": "Google",
+   "date": "12/16",
+   "points": [
+    "Gemini Titanium は承認されたパートナーだけが使える。審査を強めた新ティア Fairwind Beacon（重要インフラ運営者・同盟国政府・認定レッドチーム向け）で提供する。",
+    "5 組の研究者に 48 時間試用させたところ、重要システムで 100 件超のゼロデイが見つかった。開示手続き中。"
+   ],
+   "impact": "",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+   "deadline": null,
+   "figure": {
+    "type": "stats",
+    "title": "Titanium の早期テスト",
+    "items": [
+     {
+      "value": "48時間",
+      "label": "試用期間"
+     },
+     {
+      "value": "5組",
+      "label": "研究者・研究グループ"
+     },
+     {
+      "value": "100件超",
+      "label": "報告されたゼロデイ"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gemini-live-duplex-1",
+   "topic": "model",
+   "story": "gemini-live",
+   "storyTitle": "Gemini Live（リアルタイム音声・映像モデル）",
+   "title": "Gemini Live 1 / Live Duplex 1 を発表",
+   "source": "Google DeepMind",
+   "date": "12/16",
+   "points": [
+    "見て・聞いて・話すを同時にこなす全二重モデル Gemini Live Duplex 1 と、本番用の Gemini Live 1。Google AI Studio と Live Interactions API で今日から試せる。Live 1 は Gemini アプリのモバイル版でも提供。",
+    "両モデルで暗黙的コンテキストキャッシュに対応し、キャッシュ済み入力トークンは 95% 割引。"
+   ],
+   "impact": "",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "copilot-app-mcp-apps-1216",
+   "topic": "dev",
+   "story": "copilot-models",
+   "storyTitle": "GitHub Copilot の対応モデル",
+   "title": "Copilot アプリで MCP Apps が使える（プレビュー）",
+   "source": "GitHub Changelog",
+   "date": "12/16",
+   "points": [
+    "接続した MCP サーバーが返すインタラクティブな MCP App（グラフ、ダッシュボード、フォーム）を、会話内またはサイドパネルで操作できる。",
+    "例として Datadog や Excalidraw の MCP サーバーを挙げている。対話ビューのないツールは従来どおり動く。"
+   ],
+   "impact": "",
+   "url": "https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+   "reactions": [],
+   "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [],
+ "domestic": [
+  {
+   "title": "Gemini の computer use が Mac 版で無料に（日本も対象）",
+   "where": "ITmedia NEWS",
+   "date": "12/16",
+   "desc": "日本・米国・インド・韓国の 18 歳以上の個人アカウントが対象で、英語で段階提供。Gemini は専用の仮想ディスプレイで作業する。Windows 版にも新機能。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004070/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/16/2000004070/10014881/2048"
+  },
+  {
+   "title": "ChatGPT Plus の「dot」にメールで仕事を依頼できる",
+   "where": "ITmedia NEWS",
+   "date": "12/16",
+   "desc": "dot 専用アドレスに転送や CC で依頼でき、Enterprise は管理者が有効化する。読み上げ音声も刷新され、旧音声は 2027 年 1 月 5 日に終了。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004074/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/16/2000004074/10014896/2048"
+  },
+  {
+   "title": "AI を使う組織は 92%、ガバナンス整備は 41%（Gartner）",
+   "where": "ITmedia エンタープライズ",
+   "date": "12/16",
+   "desc": "最大の障壁は専門人材の不足（44%）。AI の費用対効果にガバナンス費用を含めていない組織も 43%。社内の導入体制づくりの参考になる。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/16/news026.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/16/cover_news026.jpg"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   0
+  ],
+  [
+   "Reddit",
+   0
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
