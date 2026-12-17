@@ -1,0 +1,285 @@
+{
+ "date": "2026-12-18",
+ "weekday": "金",
+ "headline": "Anthropic が生物学の候補カタログを公開、Mistral 5 は 1M 文脈のオープンウェイトに",
+ "generatedAt": "06:50",
+ "keyPoints": [
+  [
+   "Anthropic が Claude エージェントで作った生物学の候補を公開カタログにし、最大 1 億ドルの助成を開始した。",
+   "claude-conjectures-catalog"
+  ],
+  [
+   "Claude Code 2.1.352 で、積み上げブランチのレビューと MCP ツールのパラメータ単位の権限ルールが使える。",
+   "claude-code-2-1-351-352"
+  ],
+  [
+   "Mistral 5 の Nano/Flash Preview が公開。Nano は GPU 1 枚で動く 1M 文脈のオープンウェイト。",
+   "mistral-5-flash-nano-preview"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-conjectures-catalog",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-conjectures",
+   "storyTitle": "Claude Conjectures（生物学の候補カタログと助成）",
+   "title": "Claude Conjectures：生物学の候補を公開",
+   "source": "Anthropic",
+   "date": "12/17",
+   "points": [
+    "Claude エージェントのチームがゲノム・タンパク質構造の公開データを解析し、数万件の発見候補を生成。選別した数百件を「Claude Conjectures」として公開カタログにした。",
+    "研究者向けに最大 1 億ドルの助成プログラムも開始。Anthropic 自身の試験では 4 件に予備的な裏づけが得られたと技術論文で報告している。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/conjectures",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://assets.claude.com/cf14c0d1a64956bd9e98ebce5e1789946ed4b72b.jpg",
+   "figure": null
+  },
+  {
+   "id": "claude-code-2-1-351-352",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.351〜2.1.352",
+   "source": "Anthropic（GitHub）",
+   "date": "最新版",
+   "points": [
+    "2.1.352：`/code-review --stack`（積み上げたブランチをまとめてレビュー）、MCP ツールの 1 パラメータ単位の deny/ask ルール、管理設定 `pluginRedirects` を追加。",
+    "`/claude-api` スキルが Rust に対応。`claude -p` の結果が途中までになる不具合や、resume で会話が失われる不具合などを修正（2.1.351 は不具合修正のみ）。"
+   ],
+   "impact": "MCP ツールの権限を `mcp__github__create_pull_request(repo:acme*)` のようにパラメータ単位で絞れるので、社内の許可ルールを見直せる。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+   "reactions": [],
+   "image": "",
+   "figure": null
+  },
+  {
+   "id": "mistral-5-flash-nano-preview",
+   "topic": "local",
+   "story": "mistral-5",
+   "storyTitle": "Mistral 5（NemoChonk）",
+   "title": "Mistral 5 Flash/Nano のオープンウェイト",
+   "source": "Mistral AI（Hugging Face）",
+   "date": "12/17",
+   "points": [
+    "Flash Preview は 422.1B（アクティブ 24.1B）、Nano Preview は 95.2B（アクティブ 6.7B）の MoE。どちらも 1M トークン文脈、テキスト+画像入力、推論 effort（low/high/max）に対応。",
+    "Nano は H100/H200 1 枚で動作。ライセンスは Mistral 5 Ecosystem Open-Weight License で、年商 10 億ドル超の組織や Model-as-a-Service 事業は別途契約が必要。"
+   ],
+   "impact": "社内でローカル検証するなら Nano が現実的。商用利用の可否はライセンスの年商条件を先に確認する。",
+   "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mistralai/NemoChonk-Flash-422B-A24B-Preview.png",
+   "figure": {
+    "type": "compare",
+    "title": "Mistral 5 Preview の 2 モデル",
+    "cols": [
+     "Flash",
+     "Nano"
+    ],
+    "rows": [
+     [
+      "総パラメータ",
+      "422.1B",
+      "95.2B"
+     ],
+     [
+      "アクティブ",
+      "24.1B",
+      "6.7B"
+     ],
+     [
+      "文脈長",
+      "ok 1M",
+      "ok 1M"
+     ],
+     [
+      "必要 GPU",
+      "8×H100 など",
+      "ok H100/H200 1 枚"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "platform-efs-sign-in-claude-1217",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Platform：EFS の顧客提供と Claude サインイン",
+   "source": "Claude Platform リリースノート",
+   "date": "12/17",
+   "points": [
+    "12/17：承認済み企業が Enterprise Frontier Safeguards（EFS）を自社の顧客に提供できるようになった（beta）。",
+    "12/16：「Claude でサインイン」が beta で利用可能に。Console でアプリを作り、テストユーザー 10 人まで試してから審査に出せる。"
+   ],
+   "impact": "自社アプリの認証に Claude アカウントを使う案を検討する場合は、beta のため仕様変更を前提に試す。",
+   "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/manage-claude/enterprise-frontier-safeguards/overview?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "claude-for-outlook-ga",
+   "topic": "claude",
+   "story": "claude-office-addins",
+   "storyTitle": "Claude の Microsoft Office アドイン",
+   "title": "「Claude for Outlook」が正式提供",
+   "source": "ITmedia（Anthropic 発表）",
+   "date": "12/16",
+   "points": [
+    "Outlook 上のアドインがパブリックβから正式版に移行し、すべての有料プランで利用可能。メール要約・返信案・空き時間の確認ができる。",
+    "Word では変更履歴の一括承諾/却下、PowerPoint では複数スライドの同時編集などを追加。Excel・PowerPoint・Word と合わせて 4 サービスが正式版になった。"
+   ],
+   "impact": "有料プランなら追加契約なしで使えるので、WG の検証対象に Outlook を加えられる。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/17/2000004108/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/17/2000004108/10015027/2048",
+   "figure": null
+  },
+  {
+   "id": "copilot-cloud-dotfiles-xcode-ga",
+   "topic": "dev",
+   "story": "copilot-customization",
+   "storyTitle": "GitHub Copilot のカスタマイズと対応環境",
+   "title": "Copilot：クラウド向け dotfiles 同期と Xcode GA",
+   "source": "GitHub Changelog",
+   "date": "12/17",
+   "points": [
+    "dotfiles リポジトリの `.copilot` に置いた個人の skills・custom agents・custom instructions が、Copilot in the cloud のセッションで使えるようになった（github.com / GitHub Enterprise Cloud）。",
+    "Xcode 27.3 の組み込みコーディングアシスタントで Copilot が GA。全 Copilot プランが対象。"
+   ],
+   "impact": "個人の Skills をローカルとクラウドで共通化したい場合は、dotfiles に `.copilot` を置いて設定の同期を有効にする。",
+   "url": "https://github.blog/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+   "reactions": [],
+   "image": "https://blog.github.com/media/changelog/sync-your-copilot-customizations-to-the-cloud-with-dotfiles/header.jpg",
+   "figure": null
+  },
+  {
+   "id": "meta-muse-video-2-image-2",
+   "topic": "model",
+   "story": "meta-muse-video-2",
+   "storyTitle": "Meta Muse Video 2 / Image 2",
+   "title": "Meta「Muse Video 2」「Muse Image 2」公開",
+   "source": "ITmedia（Meta 発表）",
+   "date": "12/16",
+   "points": [
+    "Muse Video 2 は 4〜30 秒・720p/24fps の音声付き動画を生成。API 料金は動画 1 秒 0.08 ドル、Muse Image 2 は 1 枚 0.01 ドル。",
+    "Meta Model API とコーディングエージェント「Muse Code」で提供。API 利用データは学習に使われず、Zero Data Retention は Image 2 のみ対応。"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004107/",
+   "reactions": [
+    "Qiita に日本での実測記事"
+   ],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/17/2000004107/10015026/2048",
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "PR artifacts と Agent Merge で、エージェントの PR を証跡つきでレビューする",
+   "where": "Qiita",
+   "date": "12/17",
+   "heat": "LGTM 20",
+   "summary": "投稿者の報告：12/16 に private リポジトリで検証。`gh pr-artifact` でスクリーンショット付きの証跡を PR に載せられ、Agent Merge は Actions 失敗やレビュー指摘に修正コミットを push した。直し方が決まらない失敗は修正せず人の判断を求めたという。",
+   "code": "",
+   "url": "https://qiita.com/shahin0809/items/9e0bf9daed8d313f064d"
+  }
+ ],
+ "unverified": [],
+ "domestic": [
+  {
+   "title": "AIエージェント開発の遅れ、原因は「構築の難しさ」じゃなかった　Anthropicが指摘する“真の元凶”",
+   "where": "ITmedia エンタープライズ",
+   "date": "12/17",
+   "desc": "Anthropic が 12/14 に公開した解説の紹介。導入支援エンジニア 15 人中 14 人が「開始時点で必要なインフラがない」ことを挙げ、データアクセス権の取得に約 5 か月かかった例もある。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/17/news011.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/17/cover_news011.jpg"
+  },
+  {
+   "title": "C#エンジニアがClaude Codeでほぼコードを書かずに、Flutterの地震アプリをiOS・Android両方でリリースするまで",
+   "where": "Zenn",
+   "date": "12/18",
+   "desc": "Flutter 未経験の C# エンジニアが、チャットで設計し Claude Code に指示文を渡す分担で個人アプリを公開した記録。指示文に毎回入れる約束事や、バックアップ上書き事故の教訓がある。",
+   "url": "https://zenn.dev/don_napori/articles/b5299fa1a880fd",
+   "image": ""
+  },
+  {
+   "title": "Claude Codeにブラウザを任せたら、トークンが画面写真に写った。そのあと決めたルール",
+   "where": "Zenn",
+   "date": "12/17",
+   "desc": "Claude in Chrome に任せた作業で、アクセストークンの一部が画面写真に写った失敗の記録。「見ない」という約束だけでは足りず、画面を撮ってよい場面まで決める必要があったという。",
+   "url": "https://zenn.dev/week10labo/articles/fbb6f22db78ee3",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
