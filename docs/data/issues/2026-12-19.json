@@ -1,0 +1,270 @@
+{
+ "date": "2026-12-19",
+ "weekday": "土",
+ "headline": "Claude API の TLS 証明書が P-384 へ、Gemini Helium が登場",
+ "generatedAt": "06:55",
+ "keyPoints": [
+  [
+   "Claude API・Console・claude.ai の TLS 証明書が P-384 鍵に変わる。古い TLS 1.2 クライアントは要確認。",
+   "platform-mcp-images-tls-p384-1218"
+  ],
+  [
+   "Claude Code 2.1.353 で MCP の Skills が GA、find -delete の誤削除も修正。",
+   "claude-code-2-1-353"
+  ],
+  [
+   "Google の Gemini Helium が Copilot でも GA。",
+   "gemini-helium-1218"
+  ]
+ ],
+ "news": [
+  {
+   "id": "platform-mcp-images-tls-p384-1218",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Claude API が TLS 証明書を P-384 鍵へ変更、MCP 画像はβ",
+   "source": "Claude Platform リリースノート",
+   "date": "12/18",
+   "points": [
+    "Claude API・Console・claude.ai の TLS 証明書が P-384 鍵に変わる。P-384 非対応の TLS 1.2 クライアントやプロキシ、証明書ピン留めは要確認。将来は TLS 1.3 が必須になる",
+    "MCP コネクタが MCP ツールの返す画像を Claude に渡せるβ版を開始（ヘッダー `mcp-client-2026-11-21`）"
+   ],
+   "impact": "社内プロキシや .NET クライアントが TLS 1.2 のみ・P-384 非対応なら、TLS 1.3 を有効にするか P-384 に対応させ、証明書ピン留めがあれば見直す。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/agents-and-tools/mcp-connector?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "claude-quick-write-1217",
+   "topic": "claude",
+   "story": "claude-voice",
+   "storyTitle": "Claude の音声機能（クイック入力・音声翻訳）",
+   "title": "Claude デスクトップに「クイック入力」β、スマホに音声翻訳",
+   "source": "Anthropic（ITmedia 経由）",
+   "date": "12/17",
+   "points": [
+    "ほぼ全ての PC アプリで、キーを押しながら話すと文字入力できる。Free・Pro・Max・Ultra が対象で、Team・Enterprise は未対応",
+    "iPhone/Android アプリに対面会話のリアルタイム翻訳β（日本語含む 50 言語、Pro 以上）。音声入力は 60 言語に拡大"
+   ],
+   "impact": "社内 WG で使う場合、Team・Enterprise では使えない点に注意。ターミナルやパスワード管理アプリでは動かない。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004168/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/18/2000004168/10015198/2048",
+   "figure": null
+  },
+  {
+   "id": "claude-code-2-1-353",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.353：MCP の Skills が GA、find の誤削除を修正",
+   "source": "Claude Code",
+   "date": "12/18",
+   "points": [
+    "MCP サーバー提供の Skills が一般提供に。`claude -p --output-format json` に `earlier_results` を追加し、`ctrl+x d` で拒否して次へ進める",
+    "`find` で `-prune` と `-delete` を併用したとき除外フォルダのファイルまで消す不具合を修正（該当コマンドは拒否される）。Opus 4.1 の Bedrock 提供終了警告も追加"
+   ],
+   "impact": "Bash ツールで find -delete を使う運用は更新を推奨。Bedrock で Opus 4.1 を使っているなら 2027-01-08 までに移行する。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "reactions": [],
+   "image": "",
+   "deadline": {
+    "from": "2026-12-18",
+    "date": "2027-01-08",
+    "label": "Bedrock での Claude Opus 4.1 提供終了"
+   },
+   "figure": null
+  },
+  {
+   "id": "gemini-helium-1218",
+   "topic": "model",
+   "story": "gemini-helium",
+   "storyTitle": "Google Gemini Helium",
+   "title": "Google が Gemini Helium を発表、Copilot でも利用可能に",
+   "source": "Google",
+   "date": "12/18",
+   "points": [
+    "Hydrogen の後継の高速・低コスト版。1M トークン文脈、入力 $1.50・出力 $7.50 /100 万トークン。Gemini API・AI Studio・Antigravity などで提供開始",
+    "GitHub Copilot でも GA。従量課金プランで、VS Code・Visual Studio・CLI・cloud agent などから選べる。年額のプレミアムリクエスト方式のプランは対象外"
+   ],
+   "impact": "Copilot Business/Enterprise の管理者は、モデルポリシーの既定設定により自動で有効になるため、方針があれば確認する。",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+   "figure": {
+    "type": "delta",
+    "title": "Artificial Analysis Intelligence Index v5.1（xhigh、Google 発表）",
+    "rows": [
+     {
+      "label": "Gemini Hydrogen → Helium",
+      "before": 50,
+      "after": 55,
+      "unit": "",
+      "digits": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "gpt-live-1-2-1218",
+   "topic": "model",
+   "story": "gpt-live",
+   "storyTitle": "OpenAI GPT-Live",
+   "title": "OpenAI が GPT-Live-1.2 を公開、映像を見ながら会話",
+   "source": "OpenAI",
+   "date": "12/18",
+   "points": [
+    "音声モデルが聞く・話す・見るを同時に行う full-duplex video に対応。ChatGPT の有料プランで既定の音声モデルに（iOS/Android でライブ映像・画面共有）",
+    "OpenAI API でも利用可能。API の音声が 10 種増え計 40 種に。Free/Go は GPT-Live-1.2 Quip が既定"
+   ],
+   "impact": "",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill",
+   "figure": null
+  },
+  {
+   "id": "copilot-models-deprecated-1218",
+   "topic": "dev",
+   "story": "copilot-model-deprecation",
+   "storyTitle": "Copilot のモデル廃止",
+   "title": "Copilot で Kimi K3 と MAI-Code-1.1-Flash が廃止",
+   "source": "GitHub Changelog",
+   "date": "12/18",
+   "points": [
+    "12/18 付で Kimi K3 と MAI-Code-1.1-Flash を全 Copilot 体験で廃止。代替は Kimi K3.1 Pro と MAI Code 2 Flash",
+    "Business/Enterprise は代替モデルがポリシーで有効か確認が必要"
+   ],
+   "impact": "これらを固定指定している設定やワークフローは代替モデルに切り替える。",
+   "url": "https://github.blog/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+   "reactions": [],
+   "image": "https://blog.github.com/changelog-social/deprecations.jpg",
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "Skill",
+   "title": "Claude Code × microCMS MCP で障害対応 Runbook の下書き起票を Skill 化",
+   "where": "Qiita",
+   "date": "12/16",
+   "heat": "LGTM 30",
+   "summary": "障害メモを渡すと Runbook を下書きで登録する流れを、`SKILL.md` で手順化したという報告。スキーマ確認→重複チェック→承認後に下書き登録、で重複作成を防げたとのこと。",
+   "code": "1. microcms_get_api_info でスキーマを確認する\n2. microcms_get_list で同じ事象がないか下書き含め探す\n5. 承認を得てから microcms_create_content_draft（公開はしない）",
+   "url": "https://qiita.com/KyoyaNishida/items/50e272692d795cac4fce"
+  },
+  {
+   "kind": "使い方",
+   "title": "GitHub の PR artifacts で動作確認レポートや Before/After を PR に添付",
+   "where": "Zenn",
+   "date": "12/17",
+   "heat": "♡ 30",
+   "summary": "公開プレビューの PR artifacts を、検証用リポジトリで試した報告。Markdown/HTML を添付して Artifacts タブでレビュアーに見せられ、スライダー HTML の比較が本文の画像より見比べやすかったとのこと。自分のアカウントで Feature preview の有効化が必要。",
+   "code": "gh extension install github/gh-pr-artifact",
+   "url": "https://zenn.dev/peoplex_blog/articles/github-pr-artifacts"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Anthropic が検証済み Rust 風言語「Rattle」を公開したとの話",
+   "origin": "Hacker News（464 pt）の投稿。リンク先は github.com/anthropics/rattle",
+   "note": "HN の投稿とコメントの存在は確認した。リポジトリ本体と Anthropic の公式発表は開けず、デバッグビルドの速度などコメントにある数値や内容は一次情報で確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=50953345"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "「国産AI開発プロジェクト」初の成果、Noetra が LLM 2 種類を無償提供",
+   "where": "ITmedia AI+",
+   "date": "12/18",
+   "desc": "Noetra-110B と MoE の Noetra-226B-A20B を、非商用・国内の法人／団体限定で提供。利用には申請が必要で、同日から受付開始。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/18/2000004177/10015223/2048"
+  },
+  {
+   "title": "「GPT-6.3 Astra」が Microsoft Copilot で利用可能に、従量課金で",
+   "where": "ITmedia AI+",
+   "date": "12/18",
+   "desc": "Word・Excel・PowerPoint の Copilot、Copilot Cowork、Copilot Studio で選択可能に。利用できる人は IT 管理者が決められ、利用額も管理できる。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004186/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/18/2000004186/10015243/2048"
+  },
+  {
+   "title": "GitHub Copilot app の MCP Apps を試す：図・PR フォーム・自作チャート",
+   "where": "Qiita",
+   "date": "12/18",
+   "desc": "12/16 に公開プレビューとなった MCP Apps を Copilot app で検証。Excalidraw や PR フォームの操作と、自作サーバーの最小構成、使う前の注意点をまとめた記事。",
+   "url": "https://qiita.com/shahin0809/items/6262192e6b4788ef0fd4",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
