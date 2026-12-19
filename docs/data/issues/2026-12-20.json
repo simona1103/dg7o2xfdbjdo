@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-20",
+ "weekday": "日",
+ "headline": "Anthropic、次の Opus で LLM 事前学習研究をブロックへ。Meta は Glimmer 1.5 公開",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Anthropic は次の Opus から、LLM の事前学習などに関する作業をブロックし、以前のモデルへフォールバックさせると発表した。",
+   "anthropic-ai-research-safeguards"
+  ],
+  [
+   "Meta が 30B の Muse Glimmer 1.5 を Apache 2.0 で公開した。ローカル向けの量子化版も同梱している。",
+   "meta-muse-glimmer-1-5"
+  ]
+ ],
+ "news": [
+  {
+   "id": "anthropic-ai-research-safeguards",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-ai-research-limits",
+   "storyTitle": "Claude の AI 研究向け安全策（ブロックと訓練変更）",
+   "title": "Anthropic、AI 研究への安全策を拡大",
+   "source": "Anthropic",
+   "date": "12/18",
+   "points": [
+    "次の Opus から、LLM の事前学習データ・トークナイザ・アーキテクチャ・最適化手法・スケーリングに関する作業をブロックする。ブロックは利用者に見え、以前の Claude モデルへ自動でフォールバックする（API は opt-in）。",
+    "Fable 5.2 以降の公開モデルでは、AI 研究開発の能力の伸びを抑える訓練上の変更も実施。6 月の安全策が利用者に通知せず応答を弱めていた点は誤りだったと認めている。"
+   ],
+   "impact": "LLM 開発に近い作業を Claude Code や API で行っている場合、次の Opus で誤検知によりフォールバックされる可能性がある。一般的な業務システム開発や LLM 以外の機械学習は対象外と明記されている。",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "reactions": [
+    "Hacker News で議論（関連スレッドが複数）"
+   ],
+   "image": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+   "figure": {
+    "type": "compare",
+    "title": "2 つの安全策の違い",
+    "cols": [
+     "ブロック",
+     "訓練上の変更"
+    ],
+    "rows": [
+     [
+      "対象",
+      "LLM の事前学習データ・トークナイザ・アーキテクチャ・最適化・スケーリング（次の Opus から）",
+      "事前学習手法・AI アーキテクチャ・カーネルの改善幅（新モデルごと）"
+     ],
+     [
+      "仕組み",
+      "特定の依頼を検出してブロック",
+      "モデル自体に組み込み。依頼に応じて作動するものではない"
+     ],
+     [
+      "見え方",
+      "ok 利用者に表示され、以前のモデルへフォールバック",
+      "warn 動作ではなく知識を制限する（常時）"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "meta-muse-glimmer-1-5",
+   "topic": "local",
+   "story": "meta-muse-glimmer",
+   "storyTitle": "Meta の Muse Glimmer（オープンウェイト）",
+   "title": "Meta、Muse Glimmer 1.5（30B）を公開",
+   "source": "Meta（Hugging Face）",
+   "date": "12/18",
+   "points": [
+    "約 29.6B の密モデルで画像・動画入力に対応し、コンテキストは 1M 超。Apache 2.0 で、エージェント／コーディング用途のローカル運用を想定している。",
+    "NVFP4 と INT4 の量子化版（QAD）とドラフトモデルを同梱し、推論エンジン muse-inference も公開。モデルカードでは Glimmer 1.0 や Qwen4-35B-A3B より多くの指標で上回る。"
+   ],
+   "impact": "社内でローカル LLM を試すなら、GGUF 版などで試験できる。コーディング性能はモデルカードの自社評価なので、自社の課題で確認する。",
+   "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+   "reactions": [
+    "Hugging Face でコミュニティ製 GGUF 版が相次いで公開"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/meta-models/Muse-Glimmer-1.5-30B.png",
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "Claude Code Projects にすべての作業を移した",
+   "where": "Zenn",
+   "date": "12/18",
+   "heat": "♡ 38",
+   "summary": "Team プランでも使える Projects に作業を集約した報告。指示・メモリ・ファイルをクラウドに置き、スレッド単位で並列に動かせるため、ローカルでの作業がほぼ不要になったという。hooks と .mcp.json は読まれない点に注意。",
+   "code": "",
+   "url": "https://zenn.dev/atamaplus/articles/04f7cca0ef37b0"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Opus 5.5 が「生物学周辺」のコードを拒否するという報告",
+   "origin": "Hacker News の Tell HN（約 690 pt）",
+   "note": "投稿者は生物医学研究者で、Opus 5.5 でセッションが bio の安全策に止められたと述べている。個別の事例は確認できていない。公式ドキュメントには、Opus 5.5 の生物学の安全策が Opus 5 より多くの依頼を断りうると書かれている。",
+   "url": "https://news.ycombinator.com/item?id=50968353"
+  },
+  {
+   "title": "「MIT + NO CLAUDE」ライセンス（MITNC-1.0）",
+   "origin": "Hacker News（約 1,400 pt）が共有した GitHub リポジトリ",
+   "note": "リポジトリはこのサンドボックスから開けず、ライセンスの条文は確認できなかった。HN の投稿とコメントで存在と議論は確認できる。",
+   "url": "https://news.ycombinator.com/item?id=50966598"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Claude Code 交流会の運営と、参加者が減って見直すまで",
+   "where": "Zenn",
+   "date": "12/16",
+   "desc": "社内の Claude Code 交流会（OST 形式、月 1 回）の進め方と、話題になったレビュー・テスト・CLAUDE.md や Skills の共有、参加者が集まらず開催を見直した経緯。",
+   "url": "https://zenn.dev/safie_inc/articles/1a26dcf7454f2d",
+   "image": ""
+  },
+  {
+   "title": "Copilot のクラウドセッションに自分の skills / custom agents を持ち込む手順",
+   "where": "Qiita",
+   "date": "12/19",
+   "desc": "dotfiles の .copilot を同期する設定を実際に試した検証。クラウドでは skill・agent・instructions が効き、Actions セッションには効かなかったという。",
+   "url": "https://qiita.com/shahin0809/items/f24231fe7a023a9d219e",
+   "image": ""
+  },
+  {
+   "title": "llmfit の推定 tok/s を実測と比較",
+   "where": "Zenn",
+   "date": "12/19",
+   "desc": "ローカル LLM の適合度ツール llmfit の推定値を 2 台の環境で実測。CPU では実測が推定の 2.5〜4.4 倍速く、GPU ではほぼ一致したという。",
+   "url": "https://zenn.dev/matsushima_a/articles/day-080-llmfit-estimate-vs-measured",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
