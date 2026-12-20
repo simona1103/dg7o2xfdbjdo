@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-21",
+ "weekday": "月",
+ "headline": "報告する新着はありませんでした",
+ "generatedAt": "06:50",
+ "keyPoints": [],
+ "news": [],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "個人契約の Claude の余った週間枠を、自宅 PC の Claude Code に使い切らせる",
+   "where": "Qiita",
+   "date": "12/18",
+   "heat": "LGTM 29",
+   "summary": "投稿者の報告：自宅の Ubuntu PC で Claude Code を常駐させ、Remote Control・Discord・systemd timer + claude -p で、話しかけなくても動く仕組みにして週間枠の余りを減らした。",
+   "code": "claude rc --spawn worktree",
+   "url": "https://qiita.com/Gaakuu/items/b80e805ae2b71a61a10d"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Anthropic のクローラーを自サイトから遮断する robotic（GitHub）が話題",
+   "origin": "Hacker News（1286 pts、12/20）",
+   "note": "HN 上の投稿とコメントの存在は確認できた。元の GitHub リポジトリは開けず、ツールの内容や遮断対象は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50976255"
+  },
+  {
+   "title": "「Don't pay Claude API rates」という個人ブログ記事が話題",
+   "origin": "Hacker News（948 pts、12/20）",
+   "note": "HN 上の投稿の存在は確認できたが、ブログ本文を開けず、主張の中身や Anthropic 側の対応は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=50971112"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Claude Code の定額プランでも claude -p に API 料金がかかることがある",
+   "where": "Zenn",
+   "date": "12/20",
+   "desc": "自動実行（launchd）の中から環境変数と認証状態を確かめ、API キー混入の有無を調べる手順と直し方・予防をまとめた検証記事。",
+   "url": "https://zenn.dev/kuma_reborn_dev/articles/f703362856e3ce",
+   "image": ""
+  },
+  {
+   "title": "Claude Code のセッション履歴の場所と、退避・秘密情報の確認手順（Windows）",
+   "where": "Zenn",
+   "date": "12/20",
+   "desc": "履歴は .claude\\projects に JSONL で残り、既定 30 日で消える。PowerShell での一覧・zip 退避と、貼り付けた秘密情報の検索手順を紹介。",
+   "url": "https://zenn.dev/chukidx_dev/articles/claudecode-sessions-backup",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
