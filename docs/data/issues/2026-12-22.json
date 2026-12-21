@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-22",
+ "weekday": "火",
+ "headline": "Claude Opus 5.6 / Sonnet 5.6 登場、OpenAI は Voyager と GPT-Ada",
+ "generatedAt": "06:53",
+ "keyPoints": [
+  [
+   "Claude Opus 5.6 と Sonnet 5.6 が登場。料金は据え置きで、Claude Code の既定モデルも 5.6 に変わった",
+   "claude-opus-5-6"
+  ],
+  [
+   "Claude Code 2.1.354 は Opus 5.6 が 30 日のデータ保持前提。5.5 のままにするなら環境変数で固定する",
+   "claude-code-2-1-354"
+  ],
+  [
+   "OpenAI が先行提供プログラム Voyager を開始。第 1 弾の GPT-Ada は Copilot でも private preview",
+   "openai-voyager-gpt-ada"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-opus-5-6",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-opus-5-6",
+   "storyTitle": "Claude Opus 5.6 / Sonnet 5.6",
+   "title": "Claude Opus 5.6 と Sonnet 5.6 が登場、料金は据え置き",
+   "source": "Anthropic",
+   "date": "12/21",
+   "points": [
+    "Opus 5.6 は入力 $4・出力 $20 / MTok、Sonnet 5.6 は $2 / $10 で、どちらも前世代と同額。API・Bedrock・Google Cloud・Microsoft Foundry で提供",
+    "Sonnet 5.6 は claude.ai の Free プランの既定モデルに。思考は常時オンで、Sonnet 5.6 の既定 effort は medium"
+   ],
+   "impact": "Opus 5.6 は 30 日のデータ保持が前提（ZDR の対象組織を除く）。5.5 のコードは system prompt やツール定義を会話途中で書き換えていると 5.6 で壊れるので、移行チェックリストで確認し、構造化出力を使うなら新しい stop reason `schema_enforcement_failed` の処理も入れること。",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "reactions": [
+    "Hacker News で議論（660 pt）"
+   ],
+   "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg",
+   "deadline": {
+    "from": "2026-12-21",
+    "date": "2027-01-03",
+    "label": "対象プランの利用上限が最大 2 倍（1/3 16:00 PT まで）"
+   },
+   "figure": {
+    "type": "stats",
+    "title": "Opus 5.6 / Sonnet 5.6 の料金（/ MTok）",
+    "items": [
+     {
+      "value": "$4 / $20",
+      "label": "Opus 5.6 入力 / 出力"
+     },
+     {
+      "value": "$2 / $10",
+      "label": "Sonnet 5.6 入力 / 出力"
+     },
+     {
+      "value": "最大 2x",
+      "label": "利用上限（〜1/3）"
+     }
+    ]
+   }
+  },
+  {
+   "id": "claude-code-2-1-354",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.354：既定モデルが 5.6 に",
+   "source": "Claude Code",
+   "date": "12/21",
+   "points": [
+    "Opus 5.6 / Sonnet 5.6 が既定の Opus / Sonnet に。effort は medium 開始で、5.5 で保存した effort や auto-compact の設定は引き継がれない",
+    "Enterprise プランでは 5.6 は最初オフで、管理者がオンにするまで既定は Opus 5.5 のまま"
+   ],
+   "impact": "Opus を 5.5 のまま使うなら `ANTHROPIC_DEFAULT_OPUS_MODEL` を設定する。Bedrock / Vertex では 5.6 の割当がないとリクエストが失敗または停止するので、既定モデルの環境変数を明示すること。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "openai-voyager-gpt-ada",
+   "topic": "model",
+   "story": "openai-voyager",
+   "storyTitle": "OpenAI Voyager / GPT-Ada",
+   "title": "OpenAI が Voyager を開始、第 1 弾は GPT-Ada",
+   "source": "OpenAI",
+   "date": "12/21",
+   "points": [
+    "企業・研究機関に開発中の最先端モデルを先行提供するプログラム。最初のモデルが GPT-Ada で、一般提供ではなく参加組織向け",
+    "GPT-Ada は GPT-6.3 Astra と同様、Preparedness Framework でサイバーセキュリティが Critical、生物・化学と AI 自己改善が High の水準"
+   ],
+   "impact": "GitHub Copilot でも GPT-Ada が一部顧客向けの private preview に（VS Code・Visual Studio・Copilot CLI など）。利用には組織管理者側の有効化が必要。",
+   "url": "https://openai.com/index/voyager/",
+   "reactions": [
+    "Hacker News で議論（478 pt）"
+   ],
+   "image": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "gpt-6-2-cyber-daybreak",
+   "topic": "sec",
+   "story": "openai-gpt-6-cyber",
+   "storyTitle": "OpenAI GPT-6 Cyber",
+   "title": "OpenAI が GPT-6.2 Cyber を Daybreak で提供",
+   "source": "OpenAI",
+   "date": "12/21",
+   "points": [
+    "脆弱性の発見・修正に特化した GPT-6.2 Cyber を、Daybreak Red の一部顧客に提供（Amazon Bedrock 経由を含む）。Red 顧客全員には GPT-6.3 Astra を拒否の少ない設定で開放",
+    "ExploitBench Plus で任意コード実行に成功した割合は 82.7%（Gemini Titanium 63.5%、Mythos 5.2 36.5%）。OpenAI 自身の報告値"
+   ],
+   "impact": "",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+   "reactions": [],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "lfm3-dflash2-drafters",
+   "topic": "local",
+   "story": "lfm3-dflash2",
+   "storyTitle": "Liquid AI LFM3 の高速化",
+   "title": "LFM3 に推測デコード用 drafter、最大 4.5 倍高速",
+   "source": "Hugging Face（Liquid AI）",
+   "date": "12/21",
+   "points": [
+    "LFM3-1.7B と LFM3-VL-2B 向けの DFlash2 drafter（各 338.8M パラメータ）を公開。4bit 版に合わせて調整し、出力はターゲットモデル単体と同じ",
+    "Apple M5 Max で毎秒 1,353 トークン（3.4 倍）、Galaxy S26 Ultra で毎秒 178 トークン（4.5 倍）"
+   ],
+   "impact": "",
+   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "reactions": [],
+   "image": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/zL80fmYMJe1WkOzclSjco.gif",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "複数プロジェクト並行開発での Claude の並列稼働と仕様合意の進め方",
+   "where": "Zenn",
+   "date": "12/19",
+   "heat": "♡ 32",
+   "summary": "3〜4 プロジェクトを並行する際、仕様が固まった「作る」タスクは Claude を 3〜4 並列、設計判断が重いときは 2 並列に絞ったという報告。次 Sprint の仕様は前 Sprint で合意しておく運用も紹介。",
+   "code": "",
+   "url": "https://zenn.dev/edash_tech_blog/articles/5f6726b16ffd0c"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "skills.sh の悪意ある Agent Skill 約 4,000 件が Windows 向け情報窃取マルウェアを配布したとの報告",
+   "origin": "Hacker News（227 pt）で共有された JFrog Research のブログ記事",
+   "note": "HN 上で記事の存在と議論は確認できた。ただし JFrog のページは開けず、件数や手口の詳細、skills.sh 側の対応は確認できなかった。",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+  },
+  {
+   "title": "Claude が Strata の最新リリースを壊したという投稿",
+   "origin": "Hacker News（388 pt）で共有された X 投稿のミラー",
+   "note": "HN 項目の存在は確認できた。コメントでも文脈が不明とされ、何が削除されたか、どの操作が原因かを示す一次情報は見つからなかった。",
+   "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Copilot code review が GA：Adaptive / Max の費用、30% オフ、1/14 の既定値変更",
+   "where": "Qiita",
+   "date": "12/21",
+   "desc": "12/15 に GA となった Copilot code review の強度ごとの費用目安、30% オフの条件、1/14 に既定が Adaptive に変わる影響、設定場所を整理した検証記事。",
+   "url": "https://qiita.com/shahin0809/items/77113e4d4123c4375dba",
+   "image": ""
+  },
+  {
+   "title": "国内フルスクラッチの「edama-petit-0.1」公開、Third Intelligence　商用利用も可",
+   "where": "ITmedia AI+",
+   "date": "12/21",
+   "desc": "約 312 億パラメータの MoE モデル（1 トークンあたり約 32 億を使用）を Hugging Face で公開。ライセンスは Apache 2.0。性能比較は同社算出の値。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/21/2000004261/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/21/2000004261/10015498/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
