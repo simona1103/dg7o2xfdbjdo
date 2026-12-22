@@ -1,0 +1,344 @@
+{
+ "date": "2026-12-23",
+ "weekday": "水",
+ "headline": "Opus 5.6 は 30 日データ保持が必須、年末年始は利用枠 2 倍",
+ "generatedAt": "06:58",
+ "keyPoints": [
+  [
+   "Opus 5.6 は ZDR 適格でない限り 30 日のデータ保持が必須。満たさない呼び出しは 400 エラーになる。",
+   "opus-5-6-data-retention"
+  ],
+  [
+   "Claude の利用枠が 2027/1/4 9:00 まで 2 倍（12/22 3:00 までの登録分が対象）。",
+   "claude-year-end-double-usage"
+  ],
+  [
+   "Platform に Resumable Messages（ベータ）。Enterprise レポートは null を許容する対応が必要。",
+   "platform-resumable-messages-1222"
+  ]
+ ],
+ "news": [
+  {
+   "id": "opus-5-6-data-retention",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-opus-5-6",
+   "storyTitle": "Claude Opus 5.6 / Sonnet 5.6",
+   "title": "Opus 5.6 は 30 日のデータ保持が必須",
+   "source": "Anthropic（Platform ドキュメント）/ GitHub",
+   "date": "12/21",
+   "points": [
+    "Opus 5.6 は Covered Model に指定され、ZDR（ゼロデータ保持）の適格組織でない限り 30 日のデータ保持が必要。標準の保持設定の Claude API 組織は要件を満たしている。",
+    "要件を満たさない設定で呼ぶと、API は 400 の invalid_request_error（組織またはワークスペースでデータ保持が必要）を返す。GitHub Copilot の Opus 5.6 も、既定でデータ保持が必要。"
+   ],
+   "impact": "ZDR 契約のワークスペースで Opus 5.6 へ切り替える前に、保持設定か適格性を確認する。",
+   "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+   "reactions": [
+    "Hacker News で議論（566 点）"
+   ],
+   "image": "https://platform.claude.com/web-api/og/docs/en/manage-claude/api-and-data-retention?design-rev=5",
+   "deadline": null,
+   "figure": {
+    "type": "compare",
+    "title": "Opus 5.6 を使うときのデータ保持",
+    "cols": [
+     "Opus 5.6 の利用",
+     "対応"
+    ],
+    "rows": [
+     [
+      "標準の保持設定（Claude API）",
+      "ok 利用できる",
+      "対応不要"
+     ],
+     [
+      "Legacy ZDR で適格",
+      "ok 利用できる",
+      "適格性を確認"
+     ],
+     [
+      "Legacy ZDR で適格でない",
+      "warn 保持が必要",
+      "ワークスペースで保持を有効化"
+     ],
+     [
+      "要件を満たさないまま呼び出し",
+      "no 400 エラー",
+      "invalid_request_error"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "claude-year-end-double-usage",
+   "topic": "claude",
+   "story": "claude-opus-5-6",
+   "storyTitle": "Claude Opus 5.6 / Sonnet 5.6",
+   "title": "年末年始は Claude の利用枠が 2 倍",
+   "source": "ITmedia AI+（Anthropic 発表）",
+   "date": "12/22",
+   "points": [
+    "2027 年 1 月 4 日午前 9 時（日本時間）まで、5 時間ごと・1 週間ごとの上限に対し使用量を半分で数える。Pro、Max、Ultra、Team、シートベースの Enterprise が自動で対象。",
+    "対象は 2026 年 12 月 22 日午前 3 時までに登録したアカウント・組織に限る。"
+   ],
+   "impact": "Opus 5.6 の検証を年内に進めるなら、期間中が使い勝手を試しやすい。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004276/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/22/2000004276/10015565/2048",
+   "deadline": {
+    "from": "2026-12-22",
+    "date": "2027-01-04",
+    "label": "利用枠 2 倍キャンペーンの終了（午前 9 時 JST）"
+   },
+   "figure": {
+    "type": "timeline",
+    "title": "利用枠 2 倍の期間",
+    "today": "2026-12-23",
+    "points": [
+     {
+      "date": "2026-12-22",
+      "label": "対象アカウントの登録締切（午前 3 時）"
+     },
+     {
+      "date": "2027-01-04",
+      "label": "キャンペーン終了（午前 9 時）",
+      "emph": true
+     }
+    ]
+   },
+   "lead": false
+  },
+  {
+   "id": "anthropic-rsi-speed-limit-pilot",
+   "topic": "sec",
+   "story": "claude-rsi-speed-limit",
+   "storyTitle": "AI 自己改善の「スピード制限」試験",
+   "title": "Anthropic、新モデルの 14 日待機を試験",
+   "source": "Anthropic",
+   "date": "12/21",
+   "points": [
+    "新しいフロンティアモデルを、14 日間は安全性の作業にだけ使い、能力向上の研究には使わない試験を完了。能力研究に使われた割合は新モデルで 0.3%、前モデルは最初の 14 日で約 12% だった（暫定結果）。",
+    "対象は計算効率の改善研究、学習の高速化、能力向上用の RL 環境・データ作り、他モデルへの作業指示の 4 種類。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "reactions": [],
+   "image": "https://assets.claude.com/8071af690b0b53f9a4e61c0aedd036d206934608.jpg",
+   "deadline": null,
+   "figure": {
+    "type": "delta",
+    "title": "最初の 14 日で能力研究に回った利用割合",
+    "rows": [
+     {
+      "label": "前モデル → 新モデル",
+      "before": 12,
+      "after": 0.3,
+      "unit": "%",
+      "digits": 1
+     }
+    ]
+   },
+   "lead": false
+  },
+  {
+   "id": "platform-resumable-messages-1222",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Resumable Messages と Enterprise レポート変更",
+   "source": "Claude Platform リリースノート",
+   "date": "12/22",
+   "points": [
+    "Resumable Messages をベータ公開（ベータヘッダー resumption-2026-10-08）。max_tokens・サーバータイムアウト・pause_turn で止まった応答が再開トークンを返し、続きから生成できる。",
+    "Enterprise のコスト・使用量レポートで model・product・context_window が null になり得る。11 月分以降は月の途中でも一部コストが表示され、保存済みの値より合計が増える場合がある。"
+   ],
+   "impact": "レポートを取り込む連携は null を許容するよう直し、11〜12 月分を取得し直して保存行を置き換える。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/release-notes/overview?design-rev=5",
+   "deadline": null,
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "claude-constitution-v2",
+   "topic": "claude",
+   "story": "claude-constitution",
+   "storyTitle": "Claude の憲法（constitution）更新",
+   "title": "Claude の constitution を v2 に更新",
+   "source": "Anthropic",
+   "date": "12/21",
+   "points": [
+    "2026 年 1 月の v1 より大幅に短縮。他の AI エージェントとの自律的な協働（人間への報告、不正への不参加など）を扱う節を追加し、構成も v1 の 4 つの優先順位から別の枠組みに変えた。",
+    "Anthropic は Claude の日常的な挙動に大きな変更はないとしている。CC0 ライセンスで公開。"
+   ],
+   "impact": "",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "reactions": [],
+   "image": "https://assets.claude.com/8d2ed45ca265617f847e53f1cd421209bec8a8fc.jpg",
+   "deadline": null,
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "chatgpt-financial-services-astra",
+   "topic": "model",
+   "story": "openai-gpt-6-3-astra",
+   "storyTitle": "OpenAI GPT-6.3 Astra",
+   "title": "ChatGPT for Financial Services を更新",
+   "source": "OpenAI",
+   "date": "12/22",
+   "points": [
+    "GPT-6.3 Astra 向けに金融検索を改良。条件に合う企業を探す Company Screeners を追加し、LSEG のコンセンサス予想と Grata Intelligence の非上場企業データを加えた。",
+    "OpenAI 自社の投資銀行業務 56 タスクの評価で、GPT-6.3 Astra は平均 50.9%、Claude Fable 5.2 は 46.8%（OpenAI 社内評価）。"
+   ],
+   "impact": "",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+   "reactions": [],
+   "image": "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill",
+   "deadline": null,
+   "figure": null,
+   "lead": false
+  },
+  {
+   "id": "deepmind-security-oversight-agent",
+   "topic": "sec",
+   "story": "agent-security-oversight",
+   "storyTitle": "AI エージェントのセキュリティ監視",
+   "title": "DeepMind、エージェント行動の事前検査",
+   "source": "Google DeepMind",
+   "date": "12/22",
+   "points": [
+    "実行前にエージェントの行動を検査する「security oversight agent」の初期評価を公開。ルールベースのコードと選択的な AI 推論を組み合わせる。",
+    "Gray Swan AI のテストで、Gemini 3.8 Flash への prompt injection の成功を既存の対策との併用で約 3 分の 1 に削減。Google 社内ワークフローの行動の約 99% は中断なく通過した。"
+   ],
+   "impact": "",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+   "reactions": [],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/real_time_security_oversight_asset.max-1440x810.png",
+   "deadline": null,
+   "figure": null,
+   "lead": false
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "Chief of Staff を 1 つ置いて並列作業を管理",
+   "where": "Zenn",
+   "date": "12/22",
+   "heat": "♡ 32",
+   "summary": "常に話しかける窓口の Claude Code セッションを 1 つ置き、実装は worktree 別のワーカーに任せる。窓口は状況を 1 つのログに残す。並列作業が楽になったという報告。",
+   "code": "# Chief of Staff\n実装作業は自分ではやらない。ワーカーに渡して全体を把握・管理する\nlog.md が正。状態の変化は必ず log.md に書く",
+   "url": "https://zenn.dev/moshjp/articles/95942e48e245bf"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Claude が自分のサイトの XSS 監査を「Defense Access」なしでは完了しない",
+   "origin": "Hacker News の投稿（1,656 点、12/22）。個人ブログ記事へのリンク",
+   "note": "投稿と議論が存在することは確認できた。拒否の条件や対象範囲は一次情報で確認できていない。Opus 5.6 の発表ページは、防御目的のセキュリティ専門家に Cyber Verification Program への申請を案内している。",
+   "url": "https://news.ycombinator.com/item?id=51002442"
+  },
+  {
+   "title": "Ask HN: Claude Code から何に乗り換えたか",
+   "origin": "Hacker News の投稿（約 1,190 点、12/22）",
+   "note": "投稿者は「最近のガードレール変更でセキュアなコードを書くと信頼できなくなった」と述べている。この主張に対応する一次情報は確認できなかった。コメントには Codex や Antigravity への移行例がある。",
+   "url": "https://news.ycombinator.com/item?id=51002896"
+  },
+  {
+   "title": "Astra がコード統合を拒否したという報告",
+   "origin": "Hacker News の投稿（347 点、12/22）",
+   "note": "個人の体験談で、拒否の理由や再現条件は書かれておらず、OpenAI 側の説明は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51004152"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "AI導入でシステム稼働1年前倒し、コスト約6割減──米保険ブローカーMarshの開発プロセス刷新",
+   "where": "ITmedia",
+   "date": "12/22",
+   "desc": "コーディングエージェント前提で開発手順を作り直した実践報告。見積もりやスプリント計画をやめ、動くプロトタイプを軸に要件を決める形に変え、チームは約半分の規模になったという。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/22/2000004000/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/22/2000004000/10014624/2048"
+  },
+  {
+   "title": "「全エンジニアにDGX Spark配布」から1年……費用対効果は？",
+   "where": "ITmedia",
+   "date": "12/22",
+   "desc": "約 40 人分の DGX Spark を導入した企業へのインタビュー。投資の回収は「すぐとは言えない」としつつ、最先端の大型モデルは API のほうがよいとも語っている。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/22/2000004032/",
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/22/2000004032/10014788/2048"
+  },
+  {
+   "title": "大塚商会が「AI社員」にAIエージェントを組み込み",
+   "where": "ITmedia",
+   "date": "12/22",
+   "desc": "RPA などに社員 ID を割り振る「AI 社員」の第 4 段階。メール処理は 1 アカウント 1 日 100 件以上、通話分析は 1 日 100〜300 件を処理している。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/22/news031.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/22/cover_news031.jpg"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
