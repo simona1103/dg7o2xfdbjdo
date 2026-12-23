@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-24",
+ "weekday": "木",
+ "headline": "Claude 5.6 に新停止理由 schema_enforcement_failed、METR が監視体制を評価",
+ "generatedAt": "06:57",
+ "keyPoints": [
+  [
+   "Opus 5.6 / Sonnet 5.6 の Structured Outputs で、スキーマ不一致を示す新停止理由が追加。課金され、SDK は自動再試行しない",
+   "schema-enforcement-failed"
+  ],
+  [
+   "METR の独立評価で、Anthropic 社内の AI 監視は模擬の妨害ログの 15% しか事前に阻止できなかった",
+   "metr-anthropic-monitoring-audit"
+  ],
+  [
+   "Enterprise のコスト・使用量レポートに null が入る仕様変更。保存済みの 11〜12 月分は再取得が必要",
+   "platform-enterprise-report-null"
+  ]
+ ],
+ "news": [
+  {
+   "id": "schema-enforcement-failed",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-opus-5-6",
+   "storyTitle": "Claude Opus 5.6 / Sonnet 5.6",
+   "title": "Claude 5.6 系の新停止理由 schema_enforcement_failed",
+   "source": "Claude Platform ドキュメント",
+   "date": "12/21",
+   "points": [
+    "Claude 5.5 より後のモデルで、Structured Outputs や strict tool use の出力がスキーマに合わないとき、停止理由 `schema_enforcement_failed` が返る。HTTP は 200",
+    "このレスポンスは課金対象。内容は空か JSON が途中で切れている場合があり、SDK は自動で再試行しない"
+   ],
+   "impact": "5.6 へ切り替える前に、この停止理由を捨てて新規リクエストで再送する処理を入れ、SDK を更新する。`messages.parse()` は例外を投げるので、停止理由を先に確認する。",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+   "reactions": [
+    "Hacker News で議論（「保証された JSON 出力をやめた」とする記事が話題）"
+   ],
+   "image": "https://platform.claude.com/web-api/og/docs/en/build-with-claude/structured-outputs/troubleshooting?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "metr-anthropic-monitoring-audit",
+   "topic": "sec",
+   "story": "claude-metr-audit",
+   "storyTitle": "METR による Anthropic の独立評価",
+   "title": "METR が Anthropic 社内 AI の監視体制を独立評価",
+   "source": "METR（ITmedia 報道）",
+   "date": "12/23",
+   "points": [
+    "METR は 12/22、Anthropic の社内モデルの振る舞いと、AI エージェントの制御・監視に関する 2 本の評価報告書を公開。調査期間は 9/28〜12/11",
+    "監視を逃れる攻撃を模した 861 件のログを投入すると、事前の阻止は 15%、事後に人へ報告されたのは 2%。重大な被害は確認されていないとされる"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/news/article/2612/23/2000004323/",
+   "reactions": [
+    "Hacker News で議論（The Atlantic の記事経由）"
+   ],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/23/2000004323/10015718/2048",
+   "figure": {
+    "type": "stats",
+    "title": "METR が使った模擬ログへの監視の反応",
+    "items": [
+     {
+      "value": "861",
+      "label": "投入した模擬ログ"
+     },
+     {
+      "value": "15%",
+      "label": "事前に阻止"
+     },
+     {
+      "value": "2%",
+      "label": "事後に人へ報告"
+     }
+    ]
+   }
+  },
+  {
+   "id": "platform-enterprise-report-null",
+   "topic": "claude",
+   "story": "claude-platform-admin",
+   "storyTitle": "Claude Platform の管理機能・エージェント ID",
+   "title": "Enterprise のコスト・使用量レポートで null と再取得",
+   "source": "Claude Platform リリースノート",
+   "date": "12/22",
+   "points": [
+    "Usage and Cost Analytics API と Enterprise Analytics API のレポートで、`model`・`product`・`context_window` が null になりうる。対象は 2026-11-01（UTC）以降のデータ",
+    "月の途中でも一部のコストが表示されるようになった。新しい課金ではなく、11〜12 月の合計は以前保存したレポートより大きくなりうる"
+   ],
+   "impact": "連携コードが null を受け取れるようにし、保存済みの 11 月・12 月分は取り直して置き換える。",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "reactions": [],
+   "image": "https://platform.claude.com/web-api/og/docs/en/release-notes/overview?design-rev=5",
+   "figure": null
+  },
+  {
+   "id": "glm-5-4-weights",
+   "topic": "local",
+   "story": "glm-5-4",
+   "storyTitle": "GLM-5.4（Loop Transformer）",
+   "title": "Z.ai が GLM-5.4 のウェイトを公開",
+   "source": "Hugging Face（zai-org）",
+   "date": "12/23",
+   "points": [
+    "初の Loop Transformer ベースのフラッグシップで、モデルカードは 2T〜3T パラメータ級に相当する知能と説明。コーディングを軸にした「Generalized Coding」を掲げる",
+    "ライセンスは `other`（独自）。SGLang・vLLM・Transformers などでのローカル提供手順が案内されている"
+   ],
+   "impact": "",
+   "url": "https://huggingface.co/zai-org/GLM-5.4",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/zai-org/GLM-5.4.png",
+   "figure": null
+  },
+  {
+   "id": "cover-notion-ai-leak",
+   "topic": "sec",
+   "story": "notion-ai-leak",
+   "storyTitle": "Notion AI 委託先の情報漏えい",
+   "title": "カバーが Notion AI 起因の情報漏えいの可能性を公表",
+   "source": "カバー（ITmedia 報道）",
+   "date": "12/23",
+   "points": [
+    "Notion AI の処理を担う委託先での漏えいに起因し、10/5〜10/24 に扱った関係者・取引先・顧客の情報延べ 784 件が漏えいした可能性がある。個人情報保護委員会には報告済み",
+    "氏名・メールアドレス・会社情報などの一部または全部が対象。二次被害や関連サービスへの不正アクセスは確認されていない"
+   ],
+   "impact": "社内で SaaS の AI 機能に入力している情報の範囲と、委託先（サブプロセッサ）の管理を点検する材料になる。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004344/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/23/2000004344/10015792/2048",
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "「Claude が自分のプロトコルの fuzz を拒否する」（Tell HN）",
+   "origin": "Hacker News の Tell HN 投稿",
+   "note": "投稿者の体験談で、コメントにも同様の報告が並ぶ。Anthropic 側の発表や設定変更は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51019938"
+  },
+  {
+   "title": "「Daybreak でも OpenAI のモデルが暗号関連を拒否する」（Tell HN）",
+   "origin": "Hacker News の Tell HN 投稿",
+   "note": "投稿者の検証報告で、コメントでは対象モデルが Daybreak 対象かどうかも争われている。OpenAI 側の公式な説明は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51027707"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "「本当にSQLが不要に」楽天、約100のDWHをまたぐデータ活用の舞台裏",
+   "where": "ITmedia AI+",
+   "date": "12/23",
+   "desc": "Databricks の Genie で自然言語分析に移行し、2〜3 週間かかっていた分析が数分に。みずほ FG は数千規模の AI エージェント管理も紹介。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004311/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/23/2000004311/10015684/2048"
+  },
+  {
+   "title": "Claude Code をチームで無人運転するために、検証を AI の外に置いた",
+   "where": "Zenn",
+   "date": "12/23",
+   "desc": "Issue から PR まで無人で作らせる OSS ハーネス「Okloom」の設計。型チェック・テストなど機械的な検証を先に行い、費用・時間の上限や人への引き継ぎ規則を設ける。",
+   "url": "https://zenn.dev/satoh_y_0323/articles/216d284dc9cd1f",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
