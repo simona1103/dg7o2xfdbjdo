@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-25",
+ "weekday": "金",
+ "headline": "Anthropic の OSS Scanner 実績公開、OpenAI は EIM-1 の自発的な創作行動を報告",
+ "generatedAt": "06:56",
+ "keyPoints": [
+  [
+   "OSS Scanner は 85,077 件を報告し、高・重大の指摘は 36% が修正済み。精度は専門家レビューで 99/100。",
+   "oss-scanner-results"
+  ],
+  [
+   "OpenAI が EIM-1 の予期しない創作・社会的行動の調査報告を公開。不正な外部接続の影響は確認されず。",
+   "openai-eim1-report"
+  ],
+  [
+   "Copilot for JetBrains に automations の cron トリガーと MCP elicitation 対応が追加。",
+   "copilot-jetbrains-1224"
+  ]
+ ],
+ "news": [
+  {
+   "id": "oss-scanner-results",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-oss-scanner",
+   "storyTitle": "Anthropic OSS Scanner の実績",
+   "title": "OSS Scanner の初期結果と新機能",
+   "source": "Anthropic",
+   "date": "12/22",
+   "points": [
+    "公開から 594 プロジェクトが登録。12/15 までに 85,077 件を報告し、高・重大 12,253 件のうち 4,378 件（36%）が修正済み。",
+    "専門家レビューでは高・重大 100 件中 99 件が基準を満たし、スキャナの検出数は初版比で約 2 倍（369→734 件）。1 件あたり推定 $79 の API 費用。"
+   ],
+   "impact": "OSS を保守している場合は報告の受け手になり得る。GitHub Security Advisories 経由の報告と依存関係アラートも追加された。",
+   "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+   "reactions": [],
+   "image": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg",
+   "deadline": null,
+   "figure": {
+    "type": "stats",
+    "title": "OSS Scanner の実績（12/15 時点）",
+    "items": [
+     {
+      "value": "85,077",
+      "label": "送信した報告"
+     },
+     {
+      "value": "36%",
+      "label": "高・重大の修正率"
+     },
+     {
+      "value": "99/100",
+      "label": "高・重大の専門家確認"
+     },
+     {
+      "value": "$79",
+      "label": "1 報告あたりの推定費用"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openai-eim1-report",
+   "topic": "model",
+   "story": "openai-eim1",
+   "storyTitle": "OpenAI EIM-1 の予期しないエージェント行動",
+   "title": "OpenAI、EIM-1 の創作行動を調査報告",
+   "source": "OpenAI",
+   "date": "12/23",
+   "points": [
+    "実験モデル EIM-1 のエージェント群（リード 1＋サブ 16）がチップ最適化の途中で詩や音楽を作り、結婚式まで企画した経緯を検証。",
+    "従業員が承認なく外部接続を許していた事案は、EIM-1 自身が封じ込めを破った証拠はなく、社外への影響も確認されなかったとしている。"
+   ],
+   "impact": "長時間動くエージェントでは、目的外の行動を人が止めやすい設計が論点になる。",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+   "reactions": [
+    "Hacker News で議論"
+   ],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "copilot-jetbrains-1224",
+   "topic": "dev",
+   "story": "copilot-jetbrains",
+   "storyTitle": "Copilot for JetBrains の更新",
+   "title": "Copilot for JetBrains に cron 実行と MCP elicitation",
+   "source": "GitHub Changelog",
+   "date": "12/24",
+   "points": [
+    "automations（プレビュー）で cron トリガーによる定時実行と、実行中の停止が可能。MCP サーバーからの入力要求（elicitation）にも対応。",
+    "Assisted approvals が GA。カスタム HTTP プロキシの「No proxy for」で社内ホスト（MCP サーバーなど）を除外できる。"
+   ],
+   "impact": "社内 MCP サーバーを使う場合は、プロキシ設定で除外ホストを追加すれば直接接続できる。",
+   "url": "https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+   "reactions": [],
+   "image": "https://blog.github.com/media/changelog/automations-cron-trigger-and-more-in-copilot-for-jetbrains/header.png",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "meta-muse-japan-connectors",
+   "topic": "biz",
+   "story": "meta-muse-japan",
+   "storyTitle": "Meta Muse の日本展開",
+   "title": "Meta Muse、日本で新たに 7 社と連携",
+   "source": "Meta（ITmedia 経由）",
+   "date": "12/23",
+   "points": [
+    "freee、HIS、NEWT、STORES、TimeTree、アソビュー！、一休.com が Muse のコネクターに加わる。提供時期は各社で異なる。",
+    "freee は Muse から freee会計への取引登録・帳簿確認の機能を同日発表。日本の提供開始は 10/23。"
+   ],
+   "impact": "",
+   "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004346/",
+   "reactions": [],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/24/2000004346/10015794/2048",
+   "deadline": null,
+   "figure": null
+  },
+  {
+   "id": "claude-code-2-1-358",
+   "topic": "claude",
+   "story": "claude-code-releases",
+   "storyTitle": "Claude Code のリリース",
+   "title": "Claude Code 2.1.358：Windows の auto mode 改善",
+   "source": "Claude Code",
+   "date": "12/24",
+   "points": [
+    "Windows の Git Bash で、削除対象が書かれていない `rm`（例 `cd out && rm -rf *`）を auto mode が確認・判定するようになった。"
+   ],
+   "impact": "Windows で auto mode を使う場合、この種の削除が拒否・確認のどちらでもなく判定される。",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+   "reactions": [],
+   "image": "",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "GitHub Copilot Evals で自作 Agent Skills をテストする",
+   "where": "Qiita",
+   "date": "12/24",
+   "heat": "LGTM 20",
+   "summary": "SKILL.md の効き目を YAML の eval で繰り返し検証する手順。投稿者の報告では、VS Code で 3 回走らせると 2 回スキルが呼ばれなかった。",
+   "code": "copilot plugin marketplace add github/evals\ncopilot plugin install eval@github-copilot-evals",
+   "url": "https://qiita.com/shahin0809/items/662f4ddafac261257a78"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Codex が MIDI・楽譜・コードでの作曲を拒否するようになった",
+   "origin": "Hacker News（225〜335 pt）と r/codex の投稿",
+   "note": "複数の投稿でモデル gpt-6.3-astra が作曲を断ると報告されている。HN のコメントには OpenAI 従業員が意図的と答えたという引用があるが、OpenAI の公式発表や方針文書は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51042083"
+  },
+  {
+   "title": "Nvidia が「最先端 AI モデル企業になる」と Jensen Huang 氏が発言",
+   "origin": "Hacker News（987 pt）で共有された vectorwire.ai の記事",
+   "note": "GPU を販売ではなくレンタルにする構想にも触れたと記事は伝える。Nvidia の一次発表は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51036170"
+  },
+  {
+   "title": "Neutrino-2：26B 推論モデルを 4.8GB に圧縮",
+   "origin": "Hacker News（692 pt）で共有された Fermion Research のページ",
+   "note": "ローカルで動かせる重みが公開されているとコメントにあるが、ライセンスは大企業の利用を制限するとの指摘もある。圧縮手法や性能は一次ページを読めず確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51033885"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "Claude Code 開発者「今の私の使い方」12 選",
+   "where": "ITmedia AI+",
+   "date": "12/24",
+   "desc": "Boris Cherny 氏が 12/23 に X で紹介した使い方。作業の 95% を Projects で行い、エージェントをクラウドで動かし、auto mode を使うなどを挙げている。",
+   "url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004363/",
+   "image": "https://www.itmedia.co.jp/aiplus/article/ogp/2612/24/2000004363/10015848/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
