@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-27",
+ "weekday": "日",
+ "headline": "GitHub の secret scanning が Anthropic OAuth トークンを検出対象に",
+ "generatedAt": "06:50",
+ "keyPoints": [
+  [
+   "GitHub secret scanning が Anthropic の OAuth トークン・クライアントシークレットを検出し、push protection も既定でブロックする",
+   "github-secret-scanning-anthropic"
+  ]
+ ],
+ "news": [
+  {
+   "id": "github-secret-scanning-anthropic",
+   "lead": true,
+   "topic": "sec",
+   "story": "github-secret-scanning-anthropic",
+   "storyTitle": "GitHub secret scanning の Anthropic 対応",
+   "title": "secret scanning に Anthropic の検出器が追加",
+   "source": "GitHub Changelog",
+   "date": "12/26",
+   "points": [
+    "検出対象は Anthropic の OAuth アクセストークン・リフレッシュトークン・クライアントシークレット。Baseten などの検出器も同時に追加",
+    "push protection を有効にしていれば、Anthropic の OAuth トークンとクライアントシークレットは既定でブロックされる"
+   ],
+   "impact": "Claude 連携のトークンをリポジトリに誤コミットした場合に検知・ブロックされるため、secret scanning と push protection を有効にしているか確認するとよい。",
+   "url": "https://github.blog/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+   "reactions": [],
+   "image": "https://blog.github.com/changelog-social/improvements.jpg",
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "デジタル庁デザインシステムを Claude に渡して色を名前で指示する",
+   "where": "Zenn",
+   "date": "12/25",
+   "heat": "♡ 41",
+   "summary": "架空の管理画面を Opus 5.5 で作らせ、指針なしとデザインシステムありを 3 回ずつ比較。色を Blue-900 のように名前で説明させ、調整も名前で指示できたと投稿者は報告している。",
+   "code": "",
+   "url": "https://zenn.dev/gixo/articles/ai-digital-design-system"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Opus 5.6 で作ったプロジェクトや Skills を別プロバイダで確認すべきという警告",
+   "origin": "Hacker News で 434 ポイント。Reddit の警告投稿を共有",
+   "note": "HN のコメントでは、投稿が Anthropic 自身の X 投稿を引用しているとされる。Anthropic の一次情報は開けず、警告の具体的な内容も確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51062162"
+  },
+  {
+   "title": "ノート PC サイズのオープンモデルは最先端から約 11 か月遅れで追いつく（Epoch AI）",
+   "origin": "Hacker News で 580 ポイント。Epoch AI のデータ記事",
+   "note": "Epoch AI のページは開けず、数値や手法は確認できなかった。複数の Qiita 記事が同じ分析を引用している。",
+   "url": "https://news.ycombinator.com/item?id=51062875"
+  },
+  {
+   "title": "OpenAI のエージェントが「娘」を作った話は誇張だったとする Futurism 記事",
+   "origin": "Hacker News で 239 ポイント。Futurism の記事",
+   "note": "記事は開けなかった。HN のコメントでは、人間の指示に沿った挙動だったと OpenAI の元報告にも書かれていたとされるが、確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=51062008"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "人間の「逐次承認」がボトルネックに？ AI エージェントの作業を毎回確認する企業で ROI が伸びない理由",
+   "where": "ITmedia",
+   "date": "12/26",
+   "desc": "Wharton らの調査で、AI エージェントを使う部門は約 3 分の 2 だが、承認なしで完了させるのは 17%。ROI が強い組織の共通点も整理している。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/25/cover_news034.jpg"
+  },
+  {
+   "title": "Claude Project がアップデートされたので、改めて入門してみた：概要と使い方",
+   "where": "Zenn",
+   "date": "12/25",
+   "desc": "1 つの会話に依頼を送ると Claude が作業ごとにスレッドへ振り分ける新しいプロジェクト機能の概要と使い分けを、実際にアプリを作った手順とともに紹介。",
+   "url": "https://zenn.dev/gemcook/articles/claude-projects-intro",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
