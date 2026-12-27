@@ -1,0 +1,167 @@
+{
+ "date": "2026-12-28",
+ "weekday": "月",
+ "headline": "Gemini に暗号解読の防止策、Google DeepMind が展開開始",
+ "generatedAt": "06:48",
+ "keyPoints": [
+  [
+   "Google DeepMind が Gemini（Carbon・Neon）に暗号解読を防ぐ安全策を導入。防御目的の PQC 移植は可能。",
+   "gemini-cryptanalysis-safeguards"
+  ]
+ ],
+ "news": [
+  {
+   "id": "gemini-cryptanalysis-safeguards",
+   "lead": true,
+   "topic": "sec",
+   "story": "pqc-migration",
+   "storyTitle": "耐量子暗号（PQC）への移行",
+   "title": "Gemini に暗号解読の防止策を導入",
+   "source": "Google DeepMind",
+   "date": "12/27",
+   "points": [
+    "広く使われる暗号の解読、暗号の困難性仮定の弱体化を狙う利用を禁止ポリシーで明示し、最新の Gemini（Carbon と Neon）に防止策の展開を開始した。",
+    "12/2 の NSA・CISA・国家サイバー局長室の勧告を受けた対応。防御目的の PQC 移植やセキュリティレビューは従来どおり使えるとしている。"
+   ],
+   "impact": "暗号まわりのコードを Gemini で扱う場合、PQC への移植や脆弱性対策は可能だが、誤って拒否される場合があると公式も認めている。",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "reactions": [
+    "Hacker News で議論（158 pt）"
+   ],
+   "image": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+   "figure": {
+    "type": "compare",
+    "title": "Gemini の暗号まわりの扱い",
+    "cols": [
+     "扱い",
+     "内容"
+    ],
+    "rows": [
+     [
+      "暗号の解読",
+      "no 禁止",
+      "広く使われる暗号が対象"
+     ],
+     [
+      "困難性仮定の弱体化",
+      "no 禁止",
+      "暗号の前提を崩す利用"
+     ],
+     [
+      "PQC への移植",
+      "ok 可",
+      "防御目的の移植は従来どおり"
+     ],
+     [
+      "セキュリティレビュー",
+      "ok 可",
+      "防御業務は従来どおり"
+     ],
+     [
+      "教育・証明の検証",
+      "ok 可",
+      "暗号の学習・数学の証明"
+     ]
+    ]
+   }
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "Claude Projects を回す原則ドキュメントと進行ルールの置き方",
+   "where": "Zenn",
+   "date": "12/26",
+   "heat": "♡ 112",
+   "summary": "投稿者の報告：手順ではなくゴール・原則・検証条件を渡すと並列スレッドが回しやすい。技術規約は CLAUDE.md、判断基準は docs/ 配下に置き、Projects 側には進行ルールだけを書く。",
+   "code": "CLAUDE.md  # ビルド・テスト手順、規約\ndocs/PRODUCT.md DESIGN.md SECURITY.md  # 判断基準\nProject Instructions: 進行ルールのみ",
+   "url": "https://zenn.dev/karamage/articles/0ef44d8437e7b7"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "OpenAI が BSD 予想の論文を公開したと HN で話題",
+   "origin": "Hacker News（102 pt）で共有された github.com/openai/math のプレプリント",
+   "note": "HN の投稿は存在を確認。Qiita に 896 ページの論文を可視化した投稿があるが、OpenAI の一次発表や論文の正しさは確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51072320"
+  },
+  {
+   "title": "Intel GPU D270 が最新 AI モデルに対応と HN で話題",
+   "origin": "Hacker News（135 pt）の Intel ニュースルーム記事",
+   "note": "HN の投稿は存在を確認。intel.com の記事は開けず、仕様（480GB LPDDR5X など）は HN コメントでの言及のみで確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51070459"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "電通が社内問い合わせを Teams に一本化　約2.2万人の窓口を AI 前提で再構築",
+   "where": "ITmedia",
+   "date": "12/27",
+   "desc": "PKSHA の AI ヘルプデスクで IT・経理・法務・総務の窓口を Teams に統合。IT だけで月約 3000 件の問い合わせを、AI 一次対応から有人対応まで 1 画面で受ける構成。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news035.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/25/cover_news035.jpg"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
