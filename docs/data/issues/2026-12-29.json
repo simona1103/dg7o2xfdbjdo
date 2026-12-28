@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-29",
+ "weekday": "火",
+ "headline": "報告する新着はありませんでした",
+ "generatedAt": "06:50",
+ "keyPoints": [],
+ "news": [],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "エージェント Skills を入れる前に確認する 7 項目（偽 Skill キャンペーン対策）",
+   "where": "Qiita",
+   "date": "12/24",
+   "heat": "LGTM 22",
+   "summary": "JFrog が公表した skills.sh の偽 Skill キャンペーンを題材に、SKILL.md と同梱スクリプトを入れる前に確認する項目と、手元の環境を読み取り専用コマンドで調べる方法をまとめた、と投稿者は報告している。",
+   "code": "",
+   "url": "https://qiita.com/shahin0809/items/42973bdf4a589a425672"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "Claude Desktop（Windows）の端末チェック「Umber Finch」",
+   "origin": "Hacker News（スレッド約 2,700 点）と第三者の解析リポジトリ、Qiita の解説記事",
+   "note": "第三者の解析は、暗号化された端末チェックモジュールがあり、オフライン試験で 153 回の照会・136 項目のレポートを作ったと報告している。HN は Anthropic 側の説明として、アカウント転売業者の検出テストでチャットは読まず、すでに停止したという投稿者の返信を挙げている。Anthropic 公式の声明や、対象アカウント数・実際に送信された項目は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51080837"
+  },
+  {
+   "title": "Anthropic の Conjectures 助成の規約で研究提出が非機密扱い、との主張",
+   "origin": "Hacker News（約 1,600 点）。X の投稿へのリンク",
+   "note": "anthropic.com/conjectures の公開ページには、成果は研究室に帰属し、公開内容に口出ししないと書かれている。主張されている規約第 3.4・3.5 条の文言や、アカウント停止の件は一次情報で確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51086611"
+  },
+  {
+   "title": "Mistral AI が Vibe sandbox への不正アクセスを公表、認証情報のローテーションを要請",
+   "origin": "Hacker News（約 110 点）。BleepingComputer の記事へのリンク",
+   "note": "HN のコメントが引用する Mistral の説明では、不正アクセスは 11 月 3〜4 日に作成された一部の Vibe sandbox に限られるという。Mistral の公式発表は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51091536"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "九州電力、1.6万人の M365 管理を自動化し作業時間を 75% 削減",
+   "where": "ITmedia エンタープライズ",
+   "date": "12/28",
+   "desc": "Teams・SharePoint の申請と払い出しを自動化し、月 80 時間の作業を 20 時間に。Copilot Agent Builder 展開後 1 カ月半で約 2,000 のエージェントが作られた中でのアクセス権統制も紹介。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/28/news030.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/28/cover_news030.jpg"
+  },
+  {
+   "title": "政府職員が使う「国会答弁 AI」の実力",
+   "where": "@IT",
+   "date": "12/28",
+   "desc": "NTT ドコモビジネスの答弁作成支援 AI アプリが 2027 年 1 月の通常国会から本格提供。質問分析、更問の提案、過去答弁との矛盾チェックなど、確認作業の流れを紹介。",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news036.html",
+   "image": "https://image.itmedia.co.jp/ait/articles/2612/28/cover_news036.jpg"
+  },
+  {
+   "title": "Claude Code のガードフックを正規表現で書いたら 7 通りすり抜けた",
+   "where": "Zenn",
+   "date": "12/28",
+   "desc": "PreToolUse フックで保護ブランチへの git push を確認に落とす例で、-C やパス指定による抜け道を検証。文字列判定は二重化までで、止めたいものはコンテナ等で隔離すべきと結論。",
+   "url": "https://zenn.dev/devlog/articles/regex-guard-hook-bypass",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
