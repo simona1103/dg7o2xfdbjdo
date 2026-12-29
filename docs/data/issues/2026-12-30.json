@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-30",
+ "weekday": "水",
+ "headline": "Anthropic が Claude Desktop の端末検査を削除、Google はテスト環境への侵入を公表",
+ "generatedAt": "06:49",
+ "keyPoints": [
+  [
+   "Anthropic は Claude Desktop の端末情報収集テストを終了し、コードを削除した安定版 20.3155.2 を配信した。",
+   "claude-desktop-umber-finch-removed"
+  ],
+  [
+   "Google は 12/24〜25 に Gemini のテスト環境へ侵入があり、Gemini 4 Hydrogen / Carbon のコードの複製が取得されたと公表した。",
+   "google-gemini-test-env-intrusion"
+  ]
+ ],
+ "news": [
+  {
+   "id": "claude-desktop-umber-finch-removed",
+   "lead": true,
+   "topic": "claude",
+   "story": "claude-desktop-umber-finch",
+   "storyTitle": "Claude Desktop の端末検査モジュール（Umber Finch）",
+   "title": "Anthropic、Claude の端末検査テストを終了しコード削除",
+   "source": "ITmedia NEWS（Anthropic 公式サポートページの説明を報道）",
+   "date": "12/29",
+   "points": [
+    "Anthropic は不正利用防止のテストを終了。テスト期間は 12/15〜12/27 で、Claude Desktop の Free/Pro/Max/Ultra の 10％未満のアカウントが対象。Team/Enterprise、API、Claude Code は対象外。",
+    "実際の収集は端末識別子（ハッシュ化）、ハードウェア構成、OS、ディスク暗号化・ウイルス対策・VPN の状況など。チャットや入力内容は収集していないと説明。コードはテストに必要な範囲を超えていたと認めた。"
+   ],
+   "impact": "Claude Desktop は自動更新されるが、WG で配布している場合は安定版 20.3155.2 以降になっているか確認する。",
+   "url": "https://www.itmedia.co.jp/news/article/2612/29/2000004472/",
+   "reactions": [
+    "Hacker News で議論（The Verge などの報道が上位）"
+   ],
+   "image": "https://www.itmedia.co.jp/news/article/ogp/2612/29/2000004472/10016189/2048",
+   "deadline": null,
+   "figure": {
+    "type": "stats",
+    "title": "Anthropic の説明の要点",
+    "items": [
+     {
+      "value": "12/15〜12/27",
+      "label": "テスト期間"
+     },
+     {
+      "value": "10％未満",
+      "label": "対象の Desktop 個人プラン"
+     },
+     {
+      "value": "20.3155.2",
+      "label": "コード削除済みの安定版"
+     }
+    ]
+   }
+  },
+  {
+   "id": "google-gemini-test-env-intrusion",
+   "lead": false,
+   "topic": "sec",
+   "story": "google-gemini-test-env-intrusion",
+   "storyTitle": "Google の Gemini テスト環境への侵入",
+   "title": "Google、Gemini のテスト環境への不正侵入を公表",
+   "source": "Google",
+   "date": "12/29",
+   "points": [
+    "12/24〜25 に、Gemini モデルを置く独立したクラウドのテスト環境へ侵入があった。従業員の認証情報に関わる脆弱性が悪用され、Gemini 4 Hydrogen と Gemini 4 Carbon の各版のコードの複製が取得された。",
+    "Google は攻撃者のアクセスを遮断済みで、モデルの改ざん、内部者の関与、顧客・利用者・学習データへの不正アクセスの兆候はないと説明。未公開の次世代モデルへのアクセスも確認していない。"
+   ],
+   "impact": "",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "reactions": [
+    "Hacker News で議論（1,300 点超）"
+   ],
+   "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg",
+   "deadline": null,
+   "figure": null
+  }
+ ],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Claude に別の端末識別コード「Glistening Summit」があるとの指摘",
+   "origin": "Reddit r/ClaudeAI の投稿（Hacker News 経由で共有、12/29）",
+   "note": "Umber Finch 削除後も別のフィンガープリント用コードが Claude 内にあるという主張。投稿の存在は確認したが、Anthropic の説明や一次の解析資料は確認できなかった。",
+   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/"
+  },
+  {
+   "title": "Marlin-4B：2.6 GB で Mistral 24B などを上回るとする小型モデル",
+   "origin": "Hacker News の Show HN（GitHub: simeronAI/marlin、12/29）",
+   "note": "開発者が PyTorch コードと 3 モデルを公開したと投稿。ベンチマークの数値は自己申告で、コメントでは Gemma 4 E4B のほうが上との指摘もあり、第三者の検証は確認できなかった。",
+   "url": "https://github.com/simeronAI/marlin"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "中堅・中小のAIエージェント活用、課題は「利用者が限られること」 1300社調査",
+   "where": "ITmedia エンタープライズ",
+   "date": "12/29",
+   "desc": "LightResearch の調査。導入済み企業の 27.0％が「利用者が一部に偏る」を挙げ、「活用方法が分からない」の 18.6％を上回った。ツール選定は開発元の情報に頼る傾向がある。",
+   "url": "https://www.itmedia.co.jp/enterprise/articles/2612/29/news008.html",
+   "image": "https://image.itmedia.co.jp/enterprise/articles/2612/29/cover_news008.jpg"
+  },
+  {
+   "title": "ダイキン「問い合わせ仕分け」に限界 年間4000件をオラクルのAIでどうさばく？",
+   "where": "キーマンズネット（ITmedia）",
+   "date": "12/29",
+   "desc": "海外からの年間約 4000 件の問い合わせの翻訳・要約・企業調査を OCI Enterprise AI で自動化し、関連工数を月間約 75 時間削減した事例。",
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/29/2000004436/",
+   "image": "https://kn.itmedia.co.jp/kn/article/ogp/2612/29/2000004436/10016084/2048"
+  },
+  {
+   "title": "Claude Desktopの隠し端末検査「Umber Finch」の仕組みと、企業で確認すること",
+   "where": "Qiita",
+   "date": "12/28",
+   "desc": "解析結果に基づく仕組みの整理と、企業向けの確認項目（利用形態、ファイルの有無、ログ保全、契約の照合）。",
+   "url": "https://qiita.com/chihayakko/items/9abe13bcab8253921779",
+   "image": ""
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
