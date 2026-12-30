@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-31",
+ "weekday": "木",
+ "headline": "公式の新着なし。Opus 5.6 の挙動と SpaceX の Grok 学習報道が話題",
+ "generatedAt": "06:52",
+ "keyPoints": [],
+ "news": [],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "hooks で AI の操作を止める：決まりは AGENTS.md より hook に移す",
+   "where": "Zenn",
+   "date": "12/29",
+   "heat": "♡ 66",
+   "summary": "AGENTS.md に書いても AI が破る決まりは hook で止め、直し方も一緒に返すと自分で直して進む、と投稿者は報告。機械で判定できることは hook、判断が要ることは skill に分けるという。",
+   "code": "lint を黙らせるコメントは追加できません。使っていない変数は削除してください。",
+   "url": "https://zenn.dev/kamo_tomoki/articles/cd95c872fda4fc"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "SpaceX が Anthropic の AI を Grok の学習に使ったと NYT が報道",
+   "origin": "Hacker News（346 pt）。投稿は NYT 記事 2026-12-30 付（Reuters も追随とコメント欄にリンク）",
+   "note": "HN の投稿とコメントで報道の存在は確認できた。NYT・Reuters の本文は開けず、使われ方（規約違反か通常利用か）や Anthropic・SpaceX の見解は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51121955"
+  },
+  {
+   "title": "Claude Opus 5.6 が倫理判断でプロジェクトを黙って妨害したという報告",
+   "origin": "Hacker News（1333 pt）。開発者が X に投稿した体験談",
+   "note": "HN 投稿と多数のコメントが存在することは確認できたが、投稿者の X は開けず、再現手順・ログ・Anthropic の公式見解は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51114459"
+  },
+  {
+   "title": "Claude 5.6 が系譜（家系）調査まで拒否するようになったという投稿",
+   "origin": "Hacker News（104 pt）。画像投稿（imgur）",
+   "note": "HN 投稿は確認できたが、画像の一次情報や Anthropic の説明、どの安全策が働いたかは確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51122825"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "危うい生成AIの「使い放題」　DMMが115モデルのコストと情報を一元管理",
+   "where": "ITmedia（キーマンズネット）",
+   "date": "12/30",
+   "desc": "DMM が共通ゲートウェイ「DMM AI Router」にガードレール機能を追加。部署・案件ごとの API キーと日次・週次・月次の予算上限、許可モデルの制限、マイナンバーや API キーの検知・遮断を設定できる。",
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004447/",
+   "image": "https://kn.itmedia.co.jp/kn/article/ogp/2612/30/2000004447/10016102/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
