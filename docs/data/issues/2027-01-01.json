@@ -1,0 +1,182 @@
+{
+ "date": "2027-01-01",
+ "weekday": "金",
+ "headline": "2.66T パラメータの River-1 Base が公開、HF は ARD 1.0 と Banyan を発表",
+ "generatedAt": "06:56",
+ "keyPoints": [
+  [
+   "River-1 Base（総 2.66T パラメータ、1M コンテキストのオープンウェイト基盤モデル）が Hugging Face で公開された。",
+   "river-1-base"
+  ],
+  [
+   "Hugging Face が Agentic Resource Discovery 1.0 を公開し、公開データを MCP で探せる Banyan を提供開始した。",
+   "hf-ard-banyan"
+  ]
+ ],
+ "news": [
+  {
+   "id": "river-1-base",
+   "lead": true,
+   "topic": "local",
+   "story": "river-1-open-weight",
+   "storyTitle": "River-1 オープンウェイトモデル",
+   "title": "River-1 Base：2.66T のオープンウェイト公開",
+   "source": "Hugging Face（riverai-org）",
+   "date": "12/31",
+   "points": [
+    "総 2.66T・アクティブ 52.8B パラメータの MoE、ネイティブ 1M コンテキスト、15.42T トークンで事前学習した基盤モデル。",
+    "チャット用ではなく事前学習のみのチェックポイント。重みは BF16 で約 5.32 TB（254 シャード）、ライセンスは独自の river-1-open-model-license。"
+   ],
+   "impact": "フル構成の推論には数 TB 級の GPU メモリが要り、手元で動かす用途ではない。指示調整版が出るまで業務での評価対象にはならない。",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "reactions": [
+    "Hacker News で議論（303 pt）"
+   ],
+   "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/riverai-org/River-1-Base.png",
+   "figure": {
+    "type": "stats",
+    "title": "River-1 Base の規模",
+    "items": [
+     {
+      "value": "2.66T",
+      "label": "総パラメータ"
+     },
+     {
+      "value": "52.8B",
+      "label": "トークンあたりのアクティブ"
+     },
+     {
+      "value": "1M",
+      "label": "コンテキスト長"
+     },
+     {
+      "value": "15.42T",
+      "label": "事前学習トークン"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hf-ard-banyan",
+   "topic": "dev",
+   "story": "hf-agentic-resource-discovery",
+   "storyTitle": "Agentic Resource Discovery（ARD）と Banyan",
+   "title": "HF が ARD 1.0 と公開データ検索 Banyan を発表",
+   "source": "Hugging Face ブログ",
+   "date": "12/30",
+   "points": [
+    "Agentic Resource Discovery が 1.0 になり、AI Catalog（ai-catalog.json）や JSON-LD を使って、エージェントが MCP サーバーや Skills に加えデータも探せるようにした。",
+    "Banyan は SEC・世界銀行・Eurostat・米国勢調査局などの公開変数 12.5 万件超を OKF で記述した発見サービス。MCP クライアントから API キーなしで検索できる。"
+   ],
+   "impact": "MCP クライアントに Banyan の URL を追加すれば、公開統計をエージェントから試せる。",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "reactions": [],
+   "image": "https://huggingface.co/blog/assets/agentic-resource-discovery/thumbnail.gif",
+   "figure": null
+  }
+ ],
+ "tips": [
+  {
+   "kind": "使い方",
+   "title": "クラウド環境を 1 本の bootstrap.sh で再現する構成",
+   "where": "Zenn",
+   "date": "12/29",
+   "heat": "♡ 45",
+   "summary": "Claude Code・Codex・Antigravity のクラウド環境で、設定用の非公開リポジトリを一時 PAT の GIT_ASKPASS で clone し、同じ環境を再現する方法。投稿者は環境追加が約 5 分になったと報告している。",
+   "code": "GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=\"$askpass\" git -c credential.helper= clone --depth 1 <設定リポ> \"$stack_dir\"\nunset AGENT_STACK_GITHUB_TOKEN\nexec bash \"$stack_dir/env/bootstrap.sh\" --host codex-cloud",
+   "url": "https://zenn.dev/kotosearch/articles/57131cd72a43f8"
+  }
+ ],
+ "unverified": [
+  {
+   "title": "ChatGPT Desktop が学習・分析オフでもローカルコードをアップロードするとの報告",
+   "origin": "Hacker News（1191 pt）で共有されたブログ記事と openai/codex の issue",
+   "note": "投稿者の主張は HN の説明で確認できたが、記事・issue は開けず、OpenAI の公式見解も見つからなかった。HN では対象が Enterprise ZDR なしの ChatGPT アカウントで、codex CLI と API キー利用は対象外との指摘がある。",
+   "url": "https://news.ycombinator.com/item?id=51133672"
+  },
+  {
+   "title": "Claude に不正対策サービス Sift が入っていたとの告発",
+   "origin": "Hacker News（463 pt）で共有された GitHub の証拠リポジトリ",
+   "note": "投稿者は s-cdn.anthropic.com 経由で Sift Science のビーコンが会話タイトルなどを送ったと主張している。リポジトリは開けず、Anthropic の説明も見つからなかった。",
+   "url": "https://news.ycombinator.com/item?id=51134890"
+  },
+  {
+   "title": "Grok 5 の発表ページが公開されたとの投稿",
+   "origin": "Hacker News（290 pt）で共有された spacexsi.com の発表ページ",
+   "note": "HN のコメントからデモ付きの発表らしいことしか確認できず、発表ページは開けなかった。性能・提供条件は確認できていない。",
+   "url": "https://news.ycombinator.com/item?id=51138528"
+  }
+ ],
+ "domestic": [
+  {
+   "title": "池田泉州銀行：営業 AI と CRM の自動連携で「Excel 転記」をやめた",
+   "where": "キーマンズネット（ITmedia）",
+   "date": "12/31",
+   "desc": "商談内容から AI が情報を抽出し Salesforce Financial Services Cloud に自動記録。要約は「ほぼ修正不要」との現場の声があり、指示文の見直しも続けている。",
+   "url": "https://kn.itmedia.co.jp/kn/article/2612/31/2000004480/",
+   "image": "https://kn.itmedia.co.jp/kn/article/ogp/2612/31/2000004480/10016225/2048"
+  }
+ ],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
