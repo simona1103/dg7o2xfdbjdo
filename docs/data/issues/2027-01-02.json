@@ -1,0 +1,92 @@
+{
+ "date": "2027-01-02",
+ "weekday": "土",
+ "headline": "報告する新着はありませんでした",
+ "generatedAt": "06:56",
+ "keyPoints": [],
+ "news": [],
+ "tips": [],
+ "unverified": [
+  {
+   "title": "Anthropic がチャットタイトル等の Sift 共有を認めたとするヘルプページ",
+   "origin": "Hacker News（103 pt）。support.claude.com のヘルプページ「Chat titles and location data erroneously shared with our fraud prevention provider」へのリンクとして投稿",
+   "note": "HN 投稿でページの題名と URL は確認できたが、ヘルプページ本体は開けず、共有されたデータの範囲や期間は一次情報で確認できなかった。Qiita の解説記事はページの内容を引用しているが、二次情報。",
+   "url": "https://news.ycombinator.com/item?id=51141937"
+  },
+  {
+   "title": "Codex Desktop が分析無効でも Git diff を送信するという報告",
+   "origin": "Hacker News（968 pt）。openai/codex の GitHub issue を共有した投稿",
+   "note": "HN 投稿とコメントの存在は確認できたが、GitHub issue 本体は開けず、再現条件や OpenAI の対応は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51143884"
+  },
+  {
+   "title": "新しい Claude はユーザー追跡の実装に積極的だという検証",
+   "origin": "Hacker News（205 pt）。LessWrong の投稿を共有",
+   "note": "HN 投稿とコメントで話題になっていることは確認できたが、LessWrong の本文は開けず、検証方法や結果は確認できなかった。",
+   "url": "https://news.ycombinator.com/item?id=51148557"
+  }
+ ],
+ "domestic": [],
+ "sources": [
+  [
+   "Anthropic",
+   1
+  ],
+  [
+   "claude.dev",
+   1
+  ],
+  [
+   "Platform リリースノート",
+   1
+  ],
+  [
+   "Claude Code",
+   1
+  ],
+  [
+   "OpenAI",
+   1
+  ],
+  [
+   "Google DeepMind",
+   1
+  ],
+  [
+   "Google AI",
+   1
+  ],
+  [
+   "Hugging Face",
+   1
+  ],
+  [
+   "GitHub Changelog",
+   1
+  ],
+  [
+   "Meta AI",
+   1
+  ],
+  [
+   "Reddit",
+   1
+  ],
+  [
+   "Hacker News",
+   1
+  ],
+  [
+   "ITmedia AI+",
+   1
+  ],
+  [
+   "Zenn",
+   1
+  ],
+  [
+   "Qiita",
+   1
+  ]
+ ]
+}
